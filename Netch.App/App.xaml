@@ -121,7 +121,7 @@
                 <Setter Property="Background" Value="{ThemeResource NetchShellFill}" />
             </Style>
 
-            <Thickness x:Key="PageMargin">20,17,19,16</Thickness>
+            <Thickness x:Key="PageMargin">22,18,21,18</Thickness>
 
             <Style x:Key="NetchStep" TargetType="Border">
                 <Setter Property="CornerRadius" Value="12" />

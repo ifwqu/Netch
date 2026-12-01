@@ -27,7 +27,7 @@
             <ItemContainer
                 AutomationProperties.HelpText="{x:Bind Summary, Mode=OneWay}"
                 AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
-                CornerRadius="8">
+                CornerRadius="12">
                 <ItemContainer.ContextFlyout>
                     <MenuFlyout>
                         <MenuFlyoutItem Click="Edit_Click" Tag="{x:Bind}" Text="{h:Tr Text=Edit}">
@@ -60,13 +60,13 @@
                 </ItemContainer.ContextFlyout>
 
                 <Grid
-                    MinHeight="126"
-                    Padding="12,10"
+                    MinHeight="136"
+                    Padding="14,12"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
-                    CornerRadius="8"
-                    RowSpacing="4">
+                    CornerRadius="12"
+                    RowSpacing="5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -74,11 +74,11 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Border
-                        Width="28"
-                        Height="28"
+                        Width="30"
+                        Height="30"
                         HorizontalAlignment="Left"
                         Background="{ThemeResource SubtleFillColorSecondaryBrush}"
-                        CornerRadius="6">
+                        CornerRadius="8">
                         <FontIcon
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -209,10 +209,10 @@
                     </Grid>
                     <Border
                         Grid.RowSpan="4"
-                        Margin="-12,-10"
+                        Margin="-14,-12"
                         BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
                         BorderThickness="2"
-                        CornerRadius="8"
+                        CornerRadius="12"
                         IsHitTestVisible="False"
                         Visibility="{x:Bind IsActive, Mode=OneWay}" />
                 </Grid>
@@ -250,12 +250,12 @@
 
             <Grid
                 Grid.Row="1"
-                Padding="16,14"
+                Padding="18,16"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
-                ColumnSpacing="16"
-                CornerRadius="8">
+                ColumnSpacing="18"
+                CornerRadius="14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -263,16 +263,16 @@
                 </Grid.ColumnDefinitions>
 
                 <Button
-                    Width="66"
-                    Height="66"
+                    Width="72"
+                    Height="72"
                     Padding="0"
                     AutomationProperties.Name="{x:Bind PowerLabel(Session.State), Mode=OneWay}"
                     Click="PowerButton_Click"
-                    CornerRadius="33"
+                    CornerRadius="36"
                     IsEnabled="{x:Bind CanUsePower(Session.IsBusy, HasScenes), Mode=OneWay}"
                     Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
                     ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
-                    <FontIcon FontSize="22" Glyph="&#xE7E8;" />
+                    <FontIcon FontSize="24" Glyph="&#xE7E8;" />
                 </Button>
 
                 <StackPanel
@@ -342,9 +342,10 @@
                 </StackPanel>
             </Grid>
 
-            <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid Grid.Row="2" Margin="0,16,0,0">
                 <TextBlock
                     VerticalAlignment="Center"
+                    FontSize="15"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     Text="{h:Tr Text=Scenes}" />
                 <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
@@ -367,7 +368,7 @@
 
             <ItemsView
                 Grid.Row="3"
-                Margin="0,11,-16,16"
+                Margin="0,13,-16,16"
                 Padding="0,0,16,0"
                 IsItemInvokedEnabled="True"
                 ItemInvoked="SceneWall_ItemInvoked"
@@ -378,10 +379,10 @@
                     <UniformGridLayout
                         ItemsStretch="Fill"
                         MaximumRowsOrColumns="3"
-                        MinColumnSpacing="10"
-                        MinItemHeight="127"
-                        MinItemWidth="200"
-                        MinRowSpacing="11" />
+                        MinColumnSpacing="12"
+                        MinItemHeight="137"
+                        MinItemWidth="210"
+                        MinRowSpacing="12" />
                 </ItemsView.Layout>
             </ItemsView>
         </Grid>
