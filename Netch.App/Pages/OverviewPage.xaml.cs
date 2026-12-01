@@ -205,10 +205,15 @@ public sealed partial class OverviewPage : Page
             var isActive = Session.IsRunning && active?.Id == scene.Id;
             var button = new Button
             {
-                Content = scene.Name,
+                Content = new TextBlock
+                {
+                    Text = scene.Name,
+                    MaxLines = 1,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    MaxWidth = 220
+                },
                 Tag = scene,
-                Style = Resource<Style>(isActive ? "NetchChipActive" : "NetchChip"),
-                MaxWidth = 260
+                Style = Resource<Style>(isActive ? "NetchChipActive" : "NetchChip")
             };
             ToolTipService.SetToolTip(button, DescribeScene(scene));
             button.Click += Scene_Click;

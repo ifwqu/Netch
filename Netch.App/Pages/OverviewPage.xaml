@@ -269,11 +269,17 @@
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="尚未创建场景" />
                     </Grid>
-                    <StackPanel
-                        x:Name="SceneHost"
+                    <ScrollViewer
                         Grid.Row="1"
-                        Orientation="Horizontal"
-                        Spacing="7" />
+                        HorizontalScrollBarVisibility="Hidden"
+                        HorizontalScrollMode="Enabled"
+                        VerticalScrollBarVisibility="Disabled"
+                        VerticalScrollMode="Disabled">
+                        <StackPanel
+                            x:Name="SceneHost"
+                            Orientation="Horizontal"
+                            Spacing="7" />
+                    </ScrollViewer>
                 </Grid>
             </Border>
 
