@@ -95,7 +95,14 @@ internal static class Ui
         Children = { body }
     };
 
-    public static Grid Header(string title, params UIElement[] actions) => Split(Text(title, 24, strong: true), Row(actions));
+    public static Grid Header(string title, params UIElement[] actions)
+    {
+        var head = Text(title, 20, strong: true);
+        head.Style = Resource<Style>("NetchPageTitle");
+        head.VerticalAlignment = VerticalAlignment.Bottom;
+        head.Margin = new Thickness(0, 0, 0, 2);
+        return Split(head, Row(actions));
+    }
 
     public static FontIcon GlyphIcon(string glyph, double size = 14, Brush? foreground = null)
     {

@@ -24,6 +24,7 @@ public sealed partial class MainWindow : Window
 
     private static readonly Dictionary<string, Type> PageTypes = new()
     {
+        ["Overview"] = typeof(OverviewPage),
         ["Scenes"] = typeof(ScenesPage),
         ["Nodes"] = typeof(NodesPage),
         ["Modes"] = typeof(ModesPage),
@@ -38,7 +39,7 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<string, RadioButton> _navItems = new();
     private double _minimumSizeScale;
     private object? _navigationParameter;
-    private string _currentTag = "Scenes";
+    private string _currentTag = "Overview";
     private bool _forceReload;
     private bool _navReady;
 
@@ -72,6 +73,7 @@ public sealed partial class MainWindow : Window
         };
         AppWindow.Closing += AppWindow_Closing;
 
+        _navItems["Overview"] = NavOverview;
         _navItems["Scenes"] = NavScenes;
         _navItems["Nodes"] = NavNodes;
         _navItems["Modes"] = NavModes;
@@ -79,7 +81,7 @@ public sealed partial class MainWindow : Window
         _navItems["Downloads"] = NavDownloads;
         _navItems["Logs"] = NavLogs;
         _navReady = true;
-        NavScenes.IsChecked = true;
+        NavOverview.IsChecked = true;
 
         Services.Downloads.Changed += UpdateDownloadBadge;
         Services.Session.Current.DependencyCheckFailed += OnDependencyCheckFailed;

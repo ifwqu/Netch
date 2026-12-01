@@ -30,10 +30,11 @@
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#EEF1F6" />
                     <SolidColorBrush x:Key="TrayMenuAccent" Color="#0B54C7" />
                     <SolidColorBrush x:Key="NetchPageBackground" Color="#FCFCFD" />
-                    <SolidColorBrush x:Key="NetchSurface" Color="#F7FFFFFF" />
-                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#E4E7ED" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#D2D7E0" />
+                    <SolidColorBrush x:Key="NetchSurface" Color="#A8FFFFFF" />
+                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#DBFFFFFF" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#A6FFFFFF" />
+                    <SolidColorBrush x:Key="NetchInnerFill" Color="#66FFFFFF" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#59FFFFFF" />
 
                     <!--  外壳：极光底 + 磨砂侧栏  -->
                     <SolidColorBrush x:Key="NetchAppBackground" Color="#EEF1F7" />
@@ -89,10 +90,11 @@
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#242A34" />
                     <SolidColorBrush x:Key="TrayMenuAccent" Color="#8FBAFF" />
                     <SolidColorBrush x:Key="NetchPageBackground" Color="#0F1216" />
-                    <SolidColorBrush x:Key="NetchSurface" Color="#171B21" />
-                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#1D222A" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#242A34" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#333C49" />
+                    <SolidColorBrush x:Key="NetchSurface" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#20FFFFFF" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="NetchInnerFill" Color="#0FFFFFFF" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#33FFFFFF" />
 
                     <!--  外壳：极光底 + 磨砂侧栏  -->
                     <SolidColorBrush x:Key="NetchAppBackground" Color="#0B0D13" />
@@ -145,6 +147,7 @@
                     <SolidColorBrush x:Key="NetchSurface" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="NetchSurfaceHover" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="NetchStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchInnerFill" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="NetchStrokeStrong" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="NetchShellFill" Color="{ThemeResource SystemColorWindowColor}" />
 
@@ -180,7 +183,7 @@
                 <Setter Property="Background" Value="{ThemeResource NetchShellFill}" />
             </Style>
 
-            <Thickness x:Key="PageMargin">22,18,21,18</Thickness>
+            <Thickness x:Key="PageMargin">20,14,20,18</Thickness>
 
             <Style x:Key="NetchStep" TargetType="Border">
                 <Setter Property="CornerRadius" Value="12" />
@@ -263,7 +266,56 @@
                 <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="CornerRadius" Value="14" />
+            </Style>
+
+            <!--  大圆角玻璃卡：概览页与首屏区块  -->
+            <Style x:Key="NetchCardGlass" TargetType="Border" BasedOn="{StaticResource NetchCard}">
+                <Setter Property="CornerRadius" Value="18" />
+            </Style>
+
+            <!--  卡内的小填充块，替代描边分隔  -->
+            <Style x:Key="NetchInner" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource NetchInnerFill}" />
+                <Setter Property="CornerRadius" Value="11" />
+                <Setter Property="Padding" Value="10,7" />
+            </Style>
+
+            <Style x:Key="NetchPageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="NetchKpiValue" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+
+            <Style x:Key="NetchKpiLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+
+            <!--  胶囊按钮：场景条、筛选器  -->
+            <Style x:Key="NetchChip" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="13,5" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Background" Value="{ThemeResource NetchInnerFill}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+
+            <Style x:Key="NetchChipActive" TargetType="Button" BasedOn="{StaticResource NetchChip}">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
             </Style>
             <!--  自绘导航项：选中态是一枚浮起的白色胶囊，没有系统 NavigationView 的竖条  -->
             <Style x:Key="NetchNavItem" TargetType="RadioButton">
