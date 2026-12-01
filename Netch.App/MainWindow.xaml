@@ -14,9 +14,17 @@
             <RowDefinition Height="44" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="196" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
         <!--  极光底层：纯装饰，不参与命中测试  -->
-        <Grid x:Name="AuroraLayer" Grid.RowSpan="2" IsHitTestVisible="False">
+        <Grid
+            x:Name="AuroraLayer"
+            Grid.RowSpan="2"
+            Grid.ColumnSpan="2"
+            IsHitTestVisible="False">
             <Border Background="{ThemeResource NetchAppBackground}" />
 
             <Ellipse
@@ -77,24 +85,21 @@
         </Grid>
 
         <!--  标题栏拖拽区（不放内容，避免与侧栏品牌区重复）  -->
+        <!--  拖拽区只盖住内容列，侧栏保持通栏到底  -->
         <Grid
             x:Name="AppTitleBar"
             Grid.Row="0"
+            Grid.Column="1"
             Background="Transparent" />
 
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="196" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <!--  自绘侧栏  -->
-            <Border
-                x:Name="Sidebar"
-                Grid.Column="0"
-                Background="{ThemeResource NetchSidebarFill}"
-                BorderBrush="{ThemeResource NetchSidebarStroke}"
-                BorderThickness="0,0,1,0">
+        <!--  自绘侧栏  -->
+        <Border
+            x:Name="Sidebar"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            Background="{ThemeResource NetchSidebarFill}"
+            BorderBrush="{ThemeResource NetchSidebarStroke}"
+            BorderThickness="0,0,1,0">
                 <Grid Padding="10,12,10,10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -346,11 +351,11 @@
                 </Grid>
             </Border>
 
-            <Frame
-                x:Name="ContentFrame"
-                Grid.Column="1"
-                Background="Transparent" />
-        </Grid>
+        <Frame
+            x:Name="ContentFrame"
+            Grid.Row="1"
+            Grid.Column="1"
+            Background="Transparent" />
 
         <!--  主题色取样点：代码里读这三支刷子，避免在 C# 侧重复写死颜色  -->
         <Border
