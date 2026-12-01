@@ -99,9 +99,11 @@ internal static class Ui
     {
         var head = Text(title, 20, strong: true);
         head.Style = Resource<Style>("NetchPageTitle");
-        head.VerticalAlignment = VerticalAlignment.Bottom;
-        head.Margin = new Thickness(0, 0, 0, 2);
-        return Split(head, Row(actions));
+        head.VerticalAlignment = VerticalAlignment.Center;
+        var bar = Split(head, Row(actions));
+        bar.Height = 44;
+        bar.VerticalAlignment = VerticalAlignment.Center;
+        return bar;
     }
 
     public static FontIcon GlyphIcon(string glyph, double size = 14, Brush? foreground = null)

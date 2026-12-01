@@ -390,13 +390,13 @@ public sealed partial class OverviewPage : Page
             {
                 Width = 21,
                 Height = 21,
-                CornerRadius = new CornerRadius(5),
+                CornerRadius = new CornerRadius(6),
                 Background = ProcBrush(name),
                 VerticalAlignment = VerticalAlignment.Center,
                 Child = new TextBlock
                 {
                     Text = name[..1].ToUpperInvariant(),
-                    FontSize = 9.5,
+                    FontSize = 10,
                     FontWeight = Microsoft.UI.Text.FontWeights.Bold,
                     Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -416,7 +416,7 @@ public sealed partial class OverviewPage : Page
             nameStack.Children.Add(new TextBlock
             {
                 Text = $"PID {row.Pid}",
-                FontSize = 9.5,
+                FontSize = 10.5,
                 Foreground = MutedProbe.Background
             });
 
@@ -432,7 +432,7 @@ public sealed partial class OverviewPage : Page
             var target = new TextBlock
             {
                 Text = row.Endpoint,
-                FontSize = 11,
+                FontSize = 11.5,
                 MaxLines = 1,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -450,7 +450,7 @@ public sealed partial class OverviewPage : Page
                 Child = new TextBlock
                 {
                     Text = row.Protocol,
-                    FontSize = 9,
+                    FontSize = 10,
                     FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Foreground = SecondaryProbe.Background
@@ -460,7 +460,7 @@ public sealed partial class OverviewPage : Page
             var up = new TextBlock
             {
                 Text = Format.Rate(row.UpSpeedBps),
-                FontSize = 11,
+                FontSize = 11.5,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = SecondaryProbe.Background
@@ -469,7 +469,7 @@ public sealed partial class OverviewPage : Page
             var down = new TextBlock
             {
                 Text = Format.Rate(row.DownSpeedBps),
-                FontSize = 11,
+                FontSize = 11.5,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = SecondaryProbe.Background
@@ -576,7 +576,7 @@ public sealed partial class OverviewPage : Page
             var latency = new TextBlock
             {
                 Text = tested.Length == 0 ? "未测速" : $"{tested.Min()} ms",
-                FontSize = tested.Length == 0 ? 10 : 10.5,
+                FontSize = 10.5,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : "SystemFillColorSuccessBrush")

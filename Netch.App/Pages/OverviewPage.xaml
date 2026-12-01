@@ -108,7 +108,7 @@
                             Margin="0,5,0,0"
                             HorizontalAlignment="Right"
                             CharacterSpacing="-20"
-                            FontSize="19"
+                            FontSize="20"
                             FontWeight="SemiBold"
                             Text="0 B/s" />
                     </StackPanel>
@@ -128,7 +128,7 @@
                             Margin="0,5,0,0"
                             HorizontalAlignment="Right"
                             CharacterSpacing="-20"
-                            FontSize="19"
+                            FontSize="20"
                             FontWeight="SemiBold"
                             Text="0 B/s" />
                     </StackPanel>
@@ -148,7 +148,7 @@
                             Margin="0,5,0,0"
                             HorizontalAlignment="Right"
                             CharacterSpacing="-20"
-                            FontSize="19"
+                            FontSize="20"
                             FontWeight="SemiBold"
                             Text="—" />
                     </StackPanel>
@@ -349,7 +349,7 @@
                                 Orientation="Horizontal"
                                 Spacing="9">
                                 <TextBlock
-                                    FontSize="13"
+                                    FontSize="15"
                                     FontWeight="SemiBold"
                                     Text="实时连接" />
                                 <Border
@@ -375,7 +375,7 @@
 
                         <Border
                             Grid.Row="1"
-                            BorderBrush="{ThemeResource NetchInnerFill}"
+                            BorderBrush="{ThemeResource NetchStroke}"
                             BorderThickness="0,1,0,1">
                             <Grid
                                 Padding="15,0"
@@ -463,7 +463,7 @@
                         <Grid
                             Grid.Row="3"
                             Padding="15,0"
-                            BorderBrush="{ThemeResource NetchInnerFill}"
+                            BorderBrush="{ThemeResource NetchStroke}"
                             BorderThickness="0,1,0,0">
                             <TextBlock
                                 VerticalAlignment="Center"
@@ -506,7 +506,7 @@
                             <Grid Height="45" Padding="15,0">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="15"
                                     FontWeight="SemiBold"
                                     Text="诊断" />
                             </Grid>
@@ -587,7 +587,7 @@
                             <Grid Padding="15,0">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="15"
                                     FontWeight="SemiBold"
                                     Text="节点组" />
                                 <TextBlock

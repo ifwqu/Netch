@@ -44,7 +44,7 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock
-                            FontSize="14"
+                            FontSize="13"
                             FontWeight="SemiBold"
                             Text="Netch" />
                         <TextBlock
@@ -89,7 +89,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Overview}" />
                             </Grid>
                         </RadioButton>
@@ -116,7 +116,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Scenes}" />
                             </Grid>
                         </RadioButton>
@@ -143,7 +143,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Nodes}" />
                             </Grid>
                         </RadioButton>
@@ -170,7 +170,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Modes}" />
                             </Grid>
                         </RadioButton>
@@ -197,7 +197,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Connections}" />
                             </Grid>
                         </RadioButton>
@@ -236,7 +236,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Downloads}" />
                                 <Border
                                     x:Name="DownloadBadgeHost"
@@ -282,7 +282,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Logs}" />
                             </Grid>
                         </RadioButton>
@@ -311,7 +311,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="关于" />
                             </Grid>
                         </RadioButton>
@@ -338,7 +338,7 @@
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="13"
                                     Text="{h:Tr Text=Settings}" />
                             </Grid>
                         </RadioButton>
