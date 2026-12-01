@@ -11,15 +11,15 @@
 
     <Grid x:Name="RootGrid">
         <Grid.RowDefinitions>
-            <RowDefinition Height="38" />
+            <RowDefinition Height="44" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <StackPanel
             x:Name="AppTitleBar"
-            Padding="12,0,0,0"
+            Padding="16,0,0,0"
             Orientation="Horizontal"
-            Spacing="8">
+            Spacing="9">
             <Image
                 Width="16"
                 Height="16"
@@ -27,6 +27,8 @@
                 Source="ms-appx:///Assets/Netch.png" />
             <TextBlock
                 VerticalAlignment="Center"
+                FontSize="12.5"
+                FontWeight="SemiBold"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 Text="Netch" />
         </StackPanel>
@@ -39,32 +41,32 @@
             IsBackButtonVisible="Collapsed"
             IsPaneToggleButtonVisible="False"
             IsSettingsVisible="False"
-            OpenPaneLength="132"
+            OpenPaneLength="160"
             PaneDisplayMode="Auto"
             ItemInvoked="NavView_ItemInvoked"
             SelectionChanged="NavView_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Scenes}" Tag="Scenes">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Scenes}" Tag="Scenes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF0E2;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Nodes}" Tag="Nodes">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Nodes}" Tag="Nodes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE968;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Modes}" Tag="Modes">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Modes}" Tag="Modes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE81E;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Connections}" Tag="Connections">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Connections}" Tag="Connections">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE839;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Downloads}" Tag="Downloads">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Downloads}" Tag="Downloads">
                     <NavigationViewItem.InfoBadge>
                         <InfoBadge x:Name="DownloadBadge" Visibility="Collapsed" />
                     </NavigationViewItem.InfoBadge>
@@ -72,19 +74,19 @@
                         <FontIcon Glyph="&#xE896;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Logs}" Tag="Logs">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=Logs}" Tag="Logs">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE8FD;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=About}" Tag="About">
+                <NavigationViewItem Height="40" Margin="6,2" Content="{h:Tr Text=About}" Tag="About">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0,3,4" Content="{h:Tr Text=Settings}" Tag="Settings">
+                <NavigationViewItem Height="40" Margin="6,2,6,6" Content="{h:Tr Text=Settings}" Tag="Settings">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
@@ -92,9 +94,9 @@
             </NavigationView.FooterMenuItems>
 
             <NavigationView.PaneFooter>
-                <Border Height="9" />
+                <Border Height="6" />
             </NavigationView.PaneFooter>
-            <Frame x:Name="ContentFrame" Background="{ThemeResource NetchPageBackground}" CornerRadius="8,0,0,0" />
+            <Frame x:Name="ContentFrame" Background="{ThemeResource NetchPageBackground}" CornerRadius="12,0,0,0" />
         </NavigationView>
     </Grid>
 </Window>
