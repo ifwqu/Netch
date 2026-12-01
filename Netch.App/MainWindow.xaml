@@ -49,9 +49,9 @@
                             Text="Netch" />
                         <TextBlock
                             x:Name="BrandVersion"
-                            FontSize="10"
+                            FontSize="10.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="2.2.0" />
+                            Text="" />
                     </StackPanel>
                 </StackPanel>
 

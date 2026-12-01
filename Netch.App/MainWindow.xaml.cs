@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Netch.App.Pages;
 using Netch.App.Helpers;
+using Netch.Controllers;
 using Netch.Enums;
 using Windows.Graphics;
 using Windows.UI;
@@ -51,6 +52,8 @@ public sealed partial class MainWindow : Window
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Netch.ico"));
+        BrandVersion.Text = UpdateChecker.Version;
+        Title = $"Netch {UpdateChecker.Version}";
 
         var scale = PInvoke.GetDpiForWindow(_hwnd) / 96.0;
         WindowSize.Center(this, this, (int)(DefaultWidth * scale), (int)(DefaultHeight * scale));
