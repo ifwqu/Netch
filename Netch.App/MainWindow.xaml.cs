@@ -1,7 +1,10 @@
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Netch.App.Pages;
 using Netch.App.Helpers;
 using Netch.Enums;
@@ -32,8 +35,12 @@ public sealed partial class MainWindow : Window
     };
 
     private readonly HWND _hwnd;
+    private readonly Dictionary<string, RadioButton> _navItems = new();
     private double _minimumSizeScale;
     private object? _navigationParameter;
+    private string _currentTag = "Scenes";
+    private bool _forceReload;
+    private bool _navReady;
 
     public MainWindow()
     {
@@ -50,6 +57,7 @@ public sealed partial class MainWindow : Window
         WindowSize.Center(this, this, (int)(DefaultWidth * scale), (int)(DefaultHeight * scale));
         RootGrid.Loaded += (_, _) =>
         {
+            ApplyNavVisuals();
             var root = RootGrid.XamlRoot;
             WindowSize.Center(this, this, (int)(DefaultWidth * root.RasterizationScale), (int)(DefaultHeight * root.RasterizationScale));
             ApplyMinimumSize(root.RasterizationScale);
@@ -57,16 +65,31 @@ public sealed partial class MainWindow : Window
         };
 
         ApplyTheme(Global.Settings.Theme);
-        RootGrid.ActualThemeChanged += (_, _) => UpdateCaptionButtons();
+        RootGrid.ActualThemeChanged += (_, _) =>
+        {
+            UpdateCaptionButtons();
+            ApplyNavVisuals();
+        };
         AppWindow.Closing += AppWindow_Closing;
 
-        NavView.SelectedItem = NavView.MenuItems[0];
+        _navItems["Scenes"] = NavScenes;
+        _navItems["Nodes"] = NavNodes;
+        _navItems["Modes"] = NavModes;
+        _navItems["Connections"] = NavConnections;
+        _navItems["Downloads"] = NavDownloads;
+        _navItems["Logs"] = NavLogs;
+        _navReady = true;
+        NavScenes.IsChecked = true;
+
         Services.Downloads.Changed += UpdateDownloadBadge;
         Services.Session.Current.DependencyCheckFailed += OnDependencyCheckFailed;
+        Services.Session.Current.PropertyChanged += OnSessionChanged;
+        UpdateSessionStatus();
         Closed += (_, _) =>
         {
             Services.Downloads.Changed -= UpdateDownloadBadge;
             Services.Session.Current.DependencyCheckFailed -= OnDependencyCheckFailed;
+            Services.Session.Current.PropertyChanged -= OnSessionChanged;
         };
     }
 
@@ -91,40 +114,73 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    private void OnSessionChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(Services.Session.State) or nameof(Services.Session.ActiveScene) or nameof(Services.Session.Latency) or "Progress")
+            UpdateSessionStatus();
+    }
+
+    /// <summary>侧栏底部那行状态：内核是否在跑，跑的是哪个场景。</summary>
+    private void UpdateSessionStatus()
+    {
+        var session = Services.Session.Current;
+        var running = session.IsRunning;
+        KernelDot.Fill = running ? AccentProbe.Background : NavFgProbe.Background;
+        KernelDot.Opacity = running ? 1 : 0.45;
+        KernelTitle.Text = running && session.ActiveScene is { } scene
+            ? $"运行中 · {scene.Name}"
+            : session.IsBusy ? "正在切换…" : "未连接";
+        KernelDetail.Text = running
+            ? session.Latency is >= 0 ? $"延迟 {session.Latency} ms" : "延迟测试中…"
+            : "本地内核";
+    }
+
     private void UpdateDownloadBadge()
     {
         var count = Services.Downloads.PendingCount;
-        DownloadBadge.Value = count;
-        DownloadBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        DownloadBadgeText.Text = count.ToString();
+        DownloadBadgeHost.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>Selects the navigation item with this tag, e.g. "Nodes".</summary>
     public void Navigate(string tag, object? parameter = null, bool force = false)
     {
-        var item = NavView.MenuItems.Concat(NavView.FooterMenuItems)
-            .OfType<NavigationViewItem>()
-            .First(item => (string)item.Tag == tag);
-        if (parameter == null && !force)
-        {
-            NavView.SelectedItem = item;
+        if (!PageTypes.ContainsKey(tag))
             return;
-        }
 
-        if (ContentFrame.CurrentSourcePageType == PageTypes[tag] || ReferenceEquals(NavView.SelectedItem, item))
-            ContentFrame.Navigate(PageTypes[tag], parameter);
+        if (!force && parameter == null && _currentTag == tag)
+            return;
+
+        _forceReload = force;
+        var item = _navItems[tag];
+        if (item.IsChecked)
+        {
+            _navigationParameter = null;
+            _currentTag = tag;
+            ApplyNavVisuals();
+            GoTo(tag, parameter, force);
+            _forceReload = false;
+        }
         else
         {
             _navigationParameter = parameter;
-            NavView.SelectedItem = item;
+            _currentTag = tag;
+            item.IsChecked = true;
         }
     }
 
     public void ReloadLanguage()
     {
         Services.Tray.Current.ReloadLanguage();
-        foreach (var item in NavView.MenuItems.Concat(NavView.FooterMenuItems).OfType<NavigationViewItem>())
-            item.Content = Utils.i18N.Translate((string)item.Tag);
-        Navigate((string)((NavigationViewItem)NavView.SelectedItem).Tag, force: true);
+        foreach (var (tag, item) in _navItems)
+        {
+            var label = Utils.i18N.Translate(tag);
+            AutomationProperties.SetName(item, label);
+            foreach (var text in Descendants(item).OfType<TextBlock>().Where(t => t.Tag is not "keep"))
+                text.Text = label;
+        }
+
+        Navigate(_currentTag, force: true);
     }
 
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
@@ -194,20 +250,75 @@ public sealed partial class MainWindow : Window
         titleBar.ButtonPressedBackgroundColor = dark ? Color.FromArgb(0x0A, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x06, 0, 0, 0);
     }
 
-    private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+    private void NavItem_Checked(object sender, RoutedEventArgs e)
     {
-        if (args.InvokedItemContainer?.Tag is "Modes" && ContentFrame.Content is ModesPage modes)
+        if (!_navReady || sender is not RadioButton { Tag: string tag })
+            return;
+
+        var parameter = _navigationParameter;
+        _navigationParameter = null;
+        _currentTag = tag;
+        ApplyNavVisuals();
+        GoTo(tag, parameter, _forceReload);
+        _forceReload = false;
+    }
+
+    private void NavItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is RadioButton { Tag: "Modes" } && ContentFrame.Content is ModesPage modes)
             modes.ReturnToList();
     }
 
-    private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    private void GoTo(string tag, object? parameter, bool reload)
     {
-        if (args.SelectedItemContainer?.Tag is string tag && PageTypes.TryGetValue(tag, out var pageType) && ContentFrame.CurrentSourcePageType != pageType)
+        var pageType = PageTypes[tag];
+        if (!reload && ContentFrame.CurrentSourcePageType == pageType && parameter == null)
+            return;
+
+        ContentFrame.Navigate(pageType, parameter, new EntranceNavigationTransitionInfo());
+        ContentFrame.BackStack.Clear();
+    }
+
+    /// <summary>选中态改不了模板里已生成的文字颜色，这里直接刷一遍前景色。</summary>
+    private void ApplyNavVisuals()
+    {
+        var normal = NavFgProbe.Background;
+        var selected = NavSelFgProbe.Background;
+        foreach (var (tag, item) in _navItems)
+            Recolor(item, tag == _currentTag ? selected : normal);
+    }
+
+    private static void Recolor(DependencyObject root, Brush brush)
+    {
+        var count = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
         {
-            var parameter = _navigationParameter;
-            _navigationParameter = null;
-            ContentFrame.Navigate(pageType, parameter, args.RecommendedNavigationTransitionInfo);
-            ContentFrame.BackStack.Clear();
+            var child = VisualTreeHelper.GetChild(root, i);
+            switch (child)
+            {
+                case TextBlock { Tag: "keep" }:
+                    break;
+                case TextBlock text:
+                    text.Foreground = brush;
+                    break;
+                case FontIcon icon:
+                    icon.Foreground = brush;
+                    break;
+            }
+
+            Recolor(child, brush);
+        }
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        var count = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var nested in Descendants(child))
+                yield return nested;
         }
     }
 }

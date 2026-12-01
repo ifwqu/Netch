@@ -11,12 +11,12 @@
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <!--  强调色：冷调电蓝，替换系统默认  -->
-                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#0F6FFF" />
-                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#D9E6FF" />
-                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#EAF1FF" />
-                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#0B54C7" />
-                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#0B54C7" />
+                    <!--  强调色：青瓷墨绿  -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#3F6E5E" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#D8E9E2" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#EAF3EF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#2C5547" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#2C5547" />
 
                     <SolidColorBrush x:Key="NetchUpdateFill" Color="#E7F0FF" />
                     <SolidColorBrush x:Key="NetchSuccessFill" Color="#DFF5E7" />
@@ -35,6 +35,26 @@
                     <SolidColorBrush x:Key="NetchStroke" Color="#E4E7ED" />
                     <SolidColorBrush x:Key="NetchStrokeStrong" Color="#D2D7E0" />
 
+                    <!--  外壳：极光底 + 磨砂侧栏  -->
+                    <SolidColorBrush x:Key="NetchAppBackground" Color="#EEF1F7" />
+                    <SolidColorBrush x:Key="NetchSidebarFill" Color="#6BFFFFFF" />
+                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#8CFFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavForeground" Color="#525C68" />
+                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#24513F" />
+                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#59FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#8CFFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#66FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#6B7480" />
+                    <Color x:Key="NetchAurora1">#B6DFC9</Color>
+                    <Color x:Key="NetchAurora1Edge">#00B6DFC9</Color>
+                    <Color x:Key="NetchAurora2">#D6DECD</Color>
+                    <Color x:Key="NetchAurora2Edge">#00D6DECD</Color>
+                    <Color x:Key="NetchAurora3">#F5D8BE</Color>
+                    <Color x:Key="NetchAurora3Edge">#00F5D8BE</Color>
+                    <Color x:Key="NetchAurora4">#C8E1D4</Color>
+                    <Color x:Key="NetchAurora4Edge">#00C8E1D4</Color>
+
                     <!--  导航项：选中态用柔和强调底，不做整块高亮  -->
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#E7F0FF" />
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#DCE9FF" />
@@ -50,12 +70,12 @@
                     </LinearGradientBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <!--  强调色：亮一档的电蓝，深底上够跳  -->
-                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#4C8DFF" />
-                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#23334D" />
-                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#1A2434" />
-                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#8FBAFF" />
-                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#8FBAFF" />
+                    <!--  强调色：深底上提亮的青瓷  -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#7FC0A6" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#1B3A31" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#162B25" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#A6D4C3" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#A6D4C3" />
 
                     <SolidColorBrush x:Key="NetchUpdateFill" Color="#16233A" />
                     <SolidColorBrush x:Key="NetchSuccessFill" Color="#13291D" />
@@ -73,6 +93,26 @@
                     <SolidColorBrush x:Key="NetchSurfaceHover" Color="#1D222A" />
                     <SolidColorBrush x:Key="NetchStroke" Color="#242A34" />
                     <SolidColorBrush x:Key="NetchStrokeStrong" Color="#333C49" />
+
+                    <!--  外壳：极光底 + 磨砂侧栏  -->
+                    <SolidColorBrush x:Key="NetchAppBackground" Color="#0B0D13" />
+                    <SolidColorBrush x:Key="NetchSidebarFill" Color="#0DFFFFFF" />
+                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavForeground" Color="#A7B0BE" />
+                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#CFEBE0" />
+                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#1CFFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#0FFFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#17FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#8A94A3" />
+                    <Color x:Key="NetchAurora1">#592E7866</Color>
+                    <Color x:Key="NetchAurora1Edge">#002E7866</Color>
+                    <Color x:Key="NetchAurora2">#4D4C428C</Color>
+                    <Color x:Key="NetchAurora2Edge">#004C428C</Color>
+                    <Color x:Key="NetchAurora3">#3A8C5034</Color>
+                    <Color x:Key="NetchAurora3Edge">#008C5034</Color>
+                    <Color x:Key="NetchAurora4">#3F2C568A</Color>
+                    <Color x:Key="NetchAurora4Edge">#002C568A</Color>
 
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1B2A44" />
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#203253" />
@@ -107,6 +147,25 @@
                     <SolidColorBrush x:Key="NetchStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="NetchStrokeStrong" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="NetchShellFill" Color="{ThemeResource SystemColorWindowColor}" />
+
+                    <SolidColorBrush x:Key="NetchAppBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="NetchSidebarFill" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchNavForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <Color x:Key="NetchAurora1">#00000000</Color>
+                    <Color x:Key="NetchAurora1Edge">#00000000</Color>
+                    <Color x:Key="NetchAurora2">#00000000</Color>
+                    <Color x:Key="NetchAurora2Edge">#00000000</Color>
+                    <Color x:Key="NetchAurora3">#00000000</Color>
+                    <Color x:Key="NetchAurora3Edge">#00000000</Color>
+                    <Color x:Key="NetchAurora4">#00000000</Color>
+                    <Color x:Key="NetchAurora4Edge">#00000000</Color>
 
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
@@ -206,6 +265,62 @@
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="8" />
             </Style>
+            <!--  自绘导航项：选中态是一枚浮起的白色胶囊，没有系统 NavigationView 的竖条  -->
+            <Style x:Key="NetchNavItem" TargetType="RadioButton">
+                <Setter Property="Height" Value="34" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchNavForeground}" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="11,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid
+                                x:Name="Root"
+                                Padding="{TemplateBinding Padding}"
+                                Background="Transparent"
+                                CornerRadius="10">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Background" Value="{ThemeResource NetchNavHoverFill}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Background" Value="{ThemeResource NetchNavPressedFill}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Opacity" Value="0.4" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Background" Value="{ThemeResource NetchNavSelectedFill}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Content}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="NetchWizardPreviewCard" TargetType="Border" BasedOn="{StaticResource NetchCard}">
                 <Setter Property="BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
                 <Setter Property="BorderThickness" Value="1.5" />
