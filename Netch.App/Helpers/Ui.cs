@@ -17,7 +17,7 @@ internal static class Ui
 
     public static T Resource<T>(string key) => (T)Application.Current.Resources[key];
 
-    public static TextBlock Text(string value, double size = 14, bool strong = false, bool secondary = false) => new()
+    public static TextBlock Text(string value, double size = 13, bool strong = false, bool secondary = false) => new()
     {
         Text = value, FontSize = size,
         FontWeight = strong ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
@@ -26,11 +26,11 @@ internal static class Ui
         TextTrimming = TextTrimming.CharacterEllipsis
     };
 
-    public static TextBlock Caption(string value) => Text(value, 13, secondary: true);
+    public static TextBlock Caption(string value) => Text(value, 11.5, secondary: true);
 
-    public static StackPanel Stack(params UIElement[] children) => Panel(Orientation.Vertical, 9, children);
+    public static StackPanel Stack(params UIElement[] children) => Panel(Orientation.Vertical, 8, children);
 
-    public static StackPanel Row(params UIElement[] children) => Panel(Orientation.Horizontal, 9, children);
+    public static StackPanel Row(params UIElement[] children) => Panel(Orientation.Horizontal, 8, children);
 
     private static StackPanel Panel(Orientation orientation, double spacing, UIElement[] children)
     {
@@ -40,7 +40,7 @@ internal static class Ui
         return panel;
     }
 
-    public static Border Card(UIElement child, double padding = 12) => new()
+    public static Border Card(UIElement child, double padding = 16) => new()
     {
         Child = child, Padding = new Thickness(padding),
         Style = Resource<Style>("NetchCard")

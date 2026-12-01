@@ -21,14 +21,14 @@
             BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="56" />
+                    <RowDefinition Height="44" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
                 <!--  品牌区  -->
                 <StackPanel
-                    Margin="22,0,22,0"
+                    Margin="27,0,22,0"
                     VerticalAlignment="Center"
                     Orientation="Horizontal"
                     Spacing="10">
@@ -81,9 +81,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE80F;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -108,9 +108,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE71D;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -135,9 +135,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE968;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -162,9 +162,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE81E;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -189,9 +189,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE839;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -228,9 +228,9 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE896;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -274,9 +274,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE8FD;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -303,9 +303,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE946;" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -330,9 +330,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="18"
                                     Glyph="&#xE713;" />
                                 <TextBlock
                                     Grid.Column="1"

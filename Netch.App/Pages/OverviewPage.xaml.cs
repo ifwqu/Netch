@@ -26,11 +26,13 @@ public sealed partial class OverviewPage : Page
 
     private bool _connectionsPending;
     private string _sceneSignature = string.Empty;
+    private bool? _narrow;
 
     public OverviewPage()
     {
         InitializeComponent();
         CurveHost.SizeChanged += (_, _) => DrawCurve();
+        SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
@@ -42,6 +44,43 @@ public sealed partial class OverviewPage : Page
         Session.PropertyChanged += OnSessionChanged;
         ConnectionTrackerService.Instance.ConnectionsUpdated += OnConnectionsUpdated;
         RefreshAll();
+        ApplyLayout(ActualWidth);
+    }
+
+    /// <summary>
+    ///     Below roughly 760px of page width the 328px side column squeezes the table past readability,
+    ///     so it drops under the connection list instead of shrinking further.
+    /// </summary>
+    private void ApplyLayout(double width)
+    {
+        if (width <= 0)
+            return;
+
+        var narrow = width < 760;
+        if (_narrow == narrow)
+            return;
+
+        _narrow = narrow;
+        if (narrow)
+        {
+            MainRightCol.Width = new GridLength(0);
+            MainStackRow.Height = new GridLength(332);
+            Grid.SetRow(SideStack, 1);
+            Grid.SetColumn(SideStack, 0);
+            Grid.SetColumnSpan(SideStack, 2);
+            SideStack.Margin = new Thickness(0, 15, 0, 0);
+        }
+        else
+        {
+            MainRightCol.Width = new GridLength(328);
+            MainStackRow.Height = new GridLength(0);
+            Grid.SetRow(SideStack, 0);
+            Grid.SetColumn(SideStack, 1);
+            Grid.SetColumnSpan(SideStack, 1);
+            SideStack.Margin = new Thickness(0);
+        }
+
+        DrawCurve();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -181,31 +220,69 @@ public sealed partial class OverviewPage : Page
         if (width < 4 || height < 4)
             return;
 
-        var history = Session.RateHistory.ToArray();
+        var down = Session.RateHistory.ToArray();
+        var up = Session.UploadRateHistory.ToArray();
         var baseline = height - 1;
 
-        if (history.Length < 2)
+        if (down.Length < 2)
         {
-            Curve.Points = new PointCollection();
+            ClearCurves();
             return;
         }
 
-        var max = history.Max();
-        if (max < 1)
-        {
-            Curve.Points = new PointCollection { new(0, baseline), new(width, baseline) };
-            return;
-        }
+        var scale = NiceScale(Math.Max(down.Max(), up.Max()));
+        ScaleText.Text = Format.Rate((ulong)scale);
 
+        DownCurve.Points = Project(down, width, baseline, scale);
+        UpCurve.Points = Project(up, width, baseline, scale);
+        DownArea.Points = Fill(Project(down, width, baseline, scale), width, baseline);
+    }
+
+    private void ClearCurves()
+    {
+        DownCurve.Points = new PointCollection();
+        UpCurve.Points = new PointCollection();
+        DownArea.Points = new PointCollection();
+        ScaleText.Text = "—";
+    }
+
+    private static PointCollection Project(IReadOnlyList<double> series, double width, double baseline, double scale)
+    {
         var points = new PointCollection();
-        for (var i = 0; i < history.Length; i++)
+        if (series.Count < 2)
+            return points;
+
+        var plot = baseline - 3;
+        for (var i = 0; i < series.Count; i++)
         {
-            var x = i * width / (history.Length - 1);
-            var y = baseline - history[i] / max * (baseline - 3);
+            var x = i * width / (series.Count - 1);
+            var y = baseline - Math.Clamp(series[i] / scale, 0, 1) * plot;
             points.Add(new Point(x, y));
         }
 
-        Curve.Points = points;
+        return points;
+    }
+
+    private static PointCollection Fill(PointCollection line, double width, double baseline)
+    {
+        var area = new PointCollection { new(0, baseline) };
+        foreach (var point in line)
+            area.Add(point);
+        area.Add(new Point(width, baseline));
+        return area;
+    }
+
+    /// <summary>
+    ///     Snap the axis to 1/2/5 × 10^n. Scaling to the sample maximum would reshape the same traffic
+    ///     differently every second, which makes the curve impossible to compare across time.
+    /// </summary>
+    private static double NiceScale(double peak)
+    {
+        var target = Math.Max(peak * 1.15, 1024);
+        var exp = Math.Pow(10, Math.Floor(Math.Log10(target)));
+        var n = target / exp;
+        var step = n <= 1 ? 1d : n <= 2 ? 2d : n <= 5 ? 5d : 10d;
+        return step * exp;
     }
 
     private void RefreshScenes()

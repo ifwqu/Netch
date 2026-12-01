@@ -15,11 +15,12 @@ namespace Netch.App.Services;
 /// </summary>
 public sealed partial class Session : ObservableObject
 {
-    public const int RateHistoryLength = 30;
+    public const int RateHistoryLength = 60;
 
     public static Session Current { get; } = new();
 
     private readonly Queue<double> _rateHistory = new(Enumerable.Repeat(0d, RateHistoryLength));
+    private readonly Queue<double> _uploadHistory = new(Enumerable.Repeat(0d, RateHistoryLength));
     private DispatcherQueue _dispatcher = null!;
     private DispatcherQueueTimer _clock = null!;
     private CancellationTokenSource? _probeCts;
@@ -76,8 +77,11 @@ public sealed partial class Session : ObservableObject
     [ObservableProperty]
     public partial ulong UploadBytesPerSecond { get; private set; }
 
-    /// <summary>Bytes per second over the last <see cref="RateHistoryLength" /> seconds, oldest first.</summary>
+    /// <summary>Download bytes per second over the last <see cref="RateHistoryLength" /> seconds, oldest first.</summary>
     public IReadOnlyCollection<double> RateHistory => _rateHistory;
+
+    /// <summary>Upload bytes per second, same window as <see cref="RateHistory" />.</summary>
+    public IReadOnlyCollection<double> UploadRateHistory => _uploadHistory;
 
     public bool IsIdle => State is State.Waiting or State.Stopped;
 
@@ -367,9 +371,15 @@ public sealed partial class Session : ObservableObject
         TotalBytes = BytesPerSecond = UploadBytesPerSecond = _lastUploadedBytes = 0;
         TrafficAvailable = false;
         _rateHistory.Clear();
+        _uploadHistory.Clear();
         for (var i = 0; i < RateHistoryLength; i++)
+        {
             _rateHistory.Enqueue(0);
+            _uploadHistory.Enqueue(0);
+        }
+
         OnPropertyChanged(nameof(RateHistory));
+        OnPropertyChanged(nameof(UploadRateHistory));
     }
 
     private void OnTrafficUpdated(ulong downloaded, ulong uploaded)
@@ -384,6 +394,8 @@ public sealed partial class Session : ObservableObject
 
         _rateHistory.Dequeue();
         _rateHistory.Enqueue(BytesPerSecond);
+        _uploadHistory.Dequeue();
+        _uploadHistory.Enqueue(UploadBytesPerSecond);
         OnPropertyChanged(nameof(RateHistory));
     }
 
