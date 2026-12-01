@@ -286,11 +286,12 @@ public sealed partial class MainWindow : Window
     {
         var normal = NavFgProbe.Background;
         var selected = NavSelFgProbe.Background;
+        var accent = AccentProbe.Background;
         foreach (var (tag, item) in _navItems)
-            Recolor(item, tag == _currentTag ? selected : normal);
+            Recolor(item, tag == _currentTag ? selected : normal, tag == _currentTag ? accent : null);
     }
 
-    private static void Recolor(DependencyObject root, Brush brush)
+    private static void Recolor(DependencyObject root, Brush brush, Brush? iconBrush = null)
     {
         var count = VisualTreeHelper.GetChildrenCount(root);
         for (var i = 0; i < count; i++)
@@ -304,7 +305,7 @@ public sealed partial class MainWindow : Window
                     text.Foreground = brush;
                     break;
                 case FontIcon icon:
-                    icon.Foreground = brush;
+                    icon.Foreground = iconBrush ?? brush;
                     break;
             }
 

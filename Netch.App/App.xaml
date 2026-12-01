@@ -357,7 +357,6 @@
                                             <VisualState.Setters>
                                                 <Setter Target="Root.Background" Value="{ThemeResource NetchNavSelectedFill}" />
                                                 <Setter Target="Root.BorderBrush" Value="{ThemeResource NetchStroke}" />
-                                                <Setter Target="Presenter.Foreground" Value="{ThemeResource NetchNavSelectedForeground}" />
                                                 <Setter Target="Ind.Visibility" Value="Visible" />
                                             </VisualState.Setters>
                                         </VisualState>
@@ -377,8 +376,7 @@
                                         x:Name="Presenter"
                                         HorizontalAlignment="Stretch"
                                         VerticalAlignment="Center"
-                                        Content="{TemplateBinding Content}"
-                                        Foreground="{TemplateBinding Foreground}" />
+                                        Content="{TemplateBinding Content}" />
                                 </Border>
 
                                 <!--  选中时左侧主色指示条  -->
