@@ -17,8 +17,8 @@ namespace Netch.App;
 
 public sealed partial class MainWindow : Window
 {
-    private const int DefaultWidth = 1080;
-    private const int DefaultHeight = 760;
+    private const int DefaultWidth = 1180;
+    private const int DefaultHeight = 800;
     private const int MinimumWidth = 800;
     private const int MinimumHeight = 600;
 
@@ -46,8 +46,6 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        if (!Microsoft.UI.Composition.SystemBackdrops.MicaController.IsSupported())
-            RootGrid.Style = Ui.Resource<Style>("NetchShellFallback");
         _hwnd = new HWND(Win32Interop.GetWindowFromWindowId(AppWindow.Id));
 
         ExtendsContentIntoTitleBar = true;
@@ -80,6 +78,8 @@ public sealed partial class MainWindow : Window
         _navItems["Connections"] = NavConnections;
         _navItems["Downloads"] = NavDownloads;
         _navItems["Logs"] = NavLogs;
+        _navItems["About"] = NavAbout;
+        _navItems["Settings"] = NavSettings;
         _navReady = true;
         NavOverview.IsChecked = true;
 

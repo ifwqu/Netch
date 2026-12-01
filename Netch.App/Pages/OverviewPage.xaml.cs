@@ -8,6 +8,7 @@ using Netch.Models;
 using Netch.Services;
 using Netch.Utils;
 using Windows.Foundation;
+using Windows.UI;
 using static Netch.App.Helpers.Ui;
 using AppSession = Netch.App.Services.Session;
 
@@ -19,8 +20,8 @@ namespace Netch.App.Pages;
 /// </summary>
 public sealed partial class OverviewPage : Page
 {
-    private const int MaxConnectionRows = 5;
-    private const int MaxGroupRows = 5;
+    private const int MaxConnectionRows = 6;
+    private const int MaxGroupRows = 6;
 
     private bool _connectionsPending;
     private string _sceneSignature = string.Empty;
@@ -28,6 +29,7 @@ public sealed partial class OverviewPage : Page
     public OverviewPage()
     {
         InitializeComponent();
+        CurveHost.SizeChanged += (_, _) => DrawCurve();
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
@@ -106,11 +108,10 @@ public sealed partial class OverviewPage : Page
         var scene = session.ActiveScene;
         var running = session.IsRunning;
 
-        StatusDot.Fill = running
-            ? SuccessProbe.Background
-            : MutedProbe.Background;
-        StatusText.Text = running ? "运行中" : session.IsBusy ? "切换中" : "未连接";
-        StatusPill.Background = running ? PillActiveProbe.Background : PillIdleProbe.Background;
+        StatusDot.Fill = running ? SuccessProbe.Background : MutedProbe.Background;
+        StatusText.Text = running ? "正在加速" : session.IsBusy ? "正在切换" : "未连接";
+        StatusText.Foreground = Resource<Brush>(running ? "AccentTextFillColorPrimaryBrush" : "TextFillColorTertiaryBrush");
+        StatusPill.Background = Resource<Brush>("NetchSurface");
 
         HeadlineText.Text = running && scene != null
             ? scene.Name
@@ -123,14 +124,24 @@ public sealed partial class OverviewPage : Page
             _ => "点选下方场景即可开始加速"
         };
 
-        PowerButton.Content = running ? "停止" : "启动";
-        PowerButton.Style = Resource<Style>(running ? "NetchChip" : "NetchChipActive");
+        PowerText.Text = running ? "停止加速" : "启动加速";
+        PowerButton.Background = Resource<Brush>(running ? "NetchSurface" : "AccentFillColorDefaultBrush");
+        PowerButton.BorderThickness = running ? new Thickness(1) : new Thickness(0);
+        PowerText.Foreground = Resource<Brush>(running ? "TextFillColorPrimaryBrush" : "TextOnAccentFillColorPrimaryBrush");
 
-        RunTimeValue.Text = running ? Format.Elapsed(session.Elapsed) : "—";
-        LatencyValue.Text = session.LatencyTesting
+        RunTimeValue.Text = running ? $"已运行 {Format.Elapsed(session.Elapsed)}" : string.Empty;
+
+        var latency = session.LatencyTesting
             ? "…"
             : session.Latency is { } ms ? $"{ms} ms" : running ? "超时" : "—";
+        LatencyValue.Text = latency;
+        DiagLatency.Text = latency;
+
         NatValue.Text = session.NatTesting ? "…" : running ? Format.Nat(session.NatResult) : "—";
+
+        ExitText.Text = running && scene != null && SceneService.FindServer(scene) is { } server
+            ? Format.NodeName(server)
+            : "—";
 
         if (session.ErrorMessage is { Length: > 0 } error)
         {
@@ -157,13 +168,21 @@ public sealed partial class OverviewPage : Page
         UpRateText.Text = Format.Rate(session.UploadBytesPerSecond);
         DownRateText.Text = Format.Rate(session.BytesPerSecond);
         TotalText.Text = Format.Bytes(session.TotalBytes);
+        TotalFootText.Text = Format.Bytes(session.TotalBytes);
         var history = session.RateHistory;
-        PeakText.Text = history.Count == 0 ? "峰值 —" : $"峰值 {Format.Rate((ulong)history.Max())}";
+        PeakText.Text = history.Count == 0 ? "—" : Format.Rate((ulong)history.Max());
     }
 
     private void DrawCurve()
     {
+        var width = CurveHost.ActualWidth;
+        var height = CurveHost.ActualHeight;
+        if (width < 4 || height < 4)
+            return;
+
         var history = Session.RateHistory.ToArray();
+        var baseline = height - 1;
+
         if (history.Length < 2)
         {
             Curve.Points = new PointCollection();
@@ -173,15 +192,15 @@ public sealed partial class OverviewPage : Page
         var max = history.Max();
         if (max < 1)
         {
-            Curve.Points = new PointCollection { new(0, 99.4), new(1000, 99.4) };
+            Curve.Points = new PointCollection { new(0, baseline), new(width, baseline) };
             return;
         }
 
         var points = new PointCollection();
         for (var i = 0; i < history.Length; i++)
         {
-            var x = i * 1000.0 / (history.Length - 1);
-            var y = 100 - history[i] / max * 94;
+            var x = i * width / (history.Length - 1);
+            var y = baseline - history[i] / max * (baseline - 3);
             points.Add(new Point(x, y));
         }
 
@@ -246,11 +265,19 @@ public sealed partial class OverviewPage : Page
     private void RefreshDiagnostics()
     {
         var settings = Global.Settings;
-        PortText.Text = $"HTTP {settings.HTTPLocalPort} · SOCKS {settings.Socks5LocalPort}";
+        PortText.Text = $"{settings.HTTPLocalPort} / {settings.Socks5LocalPort}";
 
         var connections = ConnectionTrackerService.Instance.ActiveConnections;
-        ActiveText.Text = connections.Count.ToString();
-        ProcessText.Text = connections.Select(c => c.ProcessName).Distinct(StringComparer.OrdinalIgnoreCase).Count().ToString();
+        var count = connections.Count;
+        var processes = connections
+            .Select(c => c.ProcessName)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count();
+
+        ActiveText.Text = count.ToString();
+        ProcessText.Text = processes.ToString();
+        ConnCountText.Text = count.ToString();
+        ActiveFootText.Text = count.ToString();
     }
 
     private void RefreshConnections()
@@ -261,55 +288,110 @@ public sealed partial class OverviewPage : Page
             .Take(MaxConnectionRows)
             .ToArray();
 
+        ConnectionEmpty.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (rows.Length == 0)
-        {
-            ConnectionHost.Children.Add(new TextBlock
-            {
-                Text = Session.IsRunning ? "当前没有活跃连接" : "连接尚未建立",
-                FontSize = 12,
-                Margin = new Thickness(0, 14, 0, 14),
-                Foreground = MutedProbe.Background
-            });
             return;
-        }
 
         foreach (var row in rows)
         {
-            var grid = new Grid { ColumnSpacing = 8, Height = 27 };
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(76) });
-
-            var name = new TextBlock
+            var grid = new Grid
             {
-                Text = string.IsNullOrEmpty(row.ProcessName) ? $"PID {row.Pid}" : row.ProcessName,
-                FontSize = 12,
+                ColumnSpacing = 12,
+                Height = 42,
+                Padding = new Thickness(15, 0, 15, 0)
+            };
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.15, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.6, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(46) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(64) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(64) });
+
+            var name = string.IsNullOrEmpty(row.ProcessName) ? $"PID {row.Pid}" : row.ProcessName;
+
+            var icon = new Border
+            {
+                Width = 21,
+                Height = 21,
+                CornerRadius = new CornerRadius(5),
+                Background = ProcBrush(name),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock
+                {
+                    Text = name[..1].ToUpperInvariant(),
+                    FontSize = 9.5,
+                    FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                    Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                }
+            };
+
+            var nameStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 1 };
+            nameStack.Children.Add(new TextBlock
+            {
+                Text = name,
+                FontSize = 11.5,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 MaxLines = 1,
-                TextTrimming = TextTrimming.CharacterEllipsis,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            });
+            nameStack.Children.Add(new TextBlock
+            {
+                Text = $"PID {row.Pid}",
+                FontSize = 9.5,
+                Foreground = MutedProbe.Background
+            });
+
+            var proc = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 9,
                 VerticalAlignment = VerticalAlignment.Center
             };
+            proc.Children.Add(icon);
+            proc.Children.Add(nameStack);
+
             var target = new TextBlock
             {
                 Text = row.Endpoint,
-                FontSize = 12,
+                FontSize = 11,
                 MaxLines = 1,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = SecondaryProbe.Background
             };
-            var protocol = new TextBlock
+
+            var protocol = new Border
             {
-                Text = row.Protocol,
-                FontSize = 10.5,
+                MinWidth = 34,
+                Padding = new Thickness(0, 2, 0, 2),
+                CornerRadius = new CornerRadius(3),
+                Background = Resource<Brush>("NetchInnerFill"),
                 VerticalAlignment = VerticalAlignment.Center,
-                Foreground = MutedProbe.Background
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Child = new TextBlock
+                {
+                    Text = row.Protocol,
+                    FontSize = 9,
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Foreground = SecondaryProbe.Background
+                }
             };
-            var rate = new TextBlock
+
+            var up = new TextBlock
             {
-                Text = Format.Rate(row.DownSpeedBps + row.UpSpeedBps),
-                FontFamily = new FontFamily("Consolas"),
-                FontSize = 11.5,
+                Text = Format.Rate(row.UpSpeedBps),
+                FontSize = 11,
+                TextAlignment = TextAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                Foreground = SecondaryProbe.Background
+            };
+
+            var down = new TextBlock
+            {
+                Text = Format.Rate(row.DownSpeedBps),
+                FontSize = 11,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = SecondaryProbe.Background
@@ -317,20 +399,41 @@ public sealed partial class OverviewPage : Page
 
             Grid.SetColumn(target, 1);
             Grid.SetColumn(protocol, 2);
-            Grid.SetColumn(rate, 3);
-            grid.Children.Add(name);
+            Grid.SetColumn(up, 3);
+            Grid.SetColumn(down, 4);
+
+            grid.Children.Add(proc);
             grid.Children.Add(target);
             grid.Children.Add(protocol);
-            grid.Children.Add(rate);
+            grid.Children.Add(up);
+            grid.Children.Add(down);
             ConnectionHost.Children.Add(grid);
         }
+    }
+
+    private static readonly string[] ProcPalette =
+    [
+        "#3B5BDB", "#0CA678", "#E8590C", "#7048E8", "#1971C2", "#C2255C", "#2F9E44", "#D9480F"
+    ];
+
+    private static Brush ProcBrush(string name)
+    {
+        var hash = 0;
+        foreach (var ch in name)
+            hash = (hash * 31 + ch) & 0x7FFFFFFF;
+
+        var hex = ProcPalette[hash % ProcPalette.Length];
+        return new SolidColorBrush(Windows.UI.Color.FromArgb(
+            255,
+            Convert.ToByte(hex.Substring(1, 2), 16),
+            Convert.ToByte(hex.Substring(3, 2), 16),
+            Convert.ToByte(hex.Substring(5, 2), 16)));
     }
 
     private void RefreshGroups()
     {
         GroupHost.Children.Clear();
         var servers = Global.Settings.Server;
-        NodeTotalText.Text = $"{servers.Count} 个节点";
 
         var groups = servers
             .GroupBy(s => string.IsNullOrWhiteSpace(s.Group) ? Constants.DefaultGroup : s.Group)
@@ -338,13 +441,15 @@ public sealed partial class OverviewPage : Page
             .Take(MaxGroupRows)
             .ToArray();
 
+        NodeTotalText.Text = $"{groups.Length} 组 · {servers.Count} 节点";
+
         if (groups.Length == 0)
         {
             GroupHost.Children.Add(new TextBlock
             {
                 Text = "尚未导入节点",
-                FontSize = 12,
-                Margin = new Thickness(0, 12, 0, 12),
+                FontSize = 11.5,
+                Margin = new Thickness(15, 12, 15, 12),
                 Foreground = MutedProbe.Background
             });
             return;
@@ -353,29 +458,60 @@ public sealed partial class OverviewPage : Page
         foreach (var group in groups)
         {
             var tested = group.Where(s => s.Delay > 0).Select(s => s.Delay).ToArray();
-            var grid = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 2, 0, 2) };
+
+            var grid = new Grid
+            {
+                ColumnSpacing = 10,
+                Height = 35,
+                Padding = new Thickness(15, 0, 15, 0)
+            };
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(46) });
+
+            var dot = new Ellipse
+            {
+                Width = 5,
+                Height = 5,
+                VerticalAlignment = VerticalAlignment.Center,
+                Fill = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : "AccentFillColorDefaultBrush")
+            };
 
             var label = new TextBlock
             {
                 Text = group.Key,
-                FontSize = 12.5,
+                FontSize = 11.5,
                 MaxLines = 1,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            var detail = new TextBlock
+
+            var count = new TextBlock
             {
-                Text = tested.Length == 0 ? $"{group.Count()} 节点" : $"{group.Count()} 节点 · {tested.Min()} ms",
-                FontSize = 11,
+                Text = group.Count().ToString(),
+                FontSize = 10,
+                VerticalAlignment = VerticalAlignment.Center,
+                Foreground = MutedProbe.Background
+            };
+
+            var latency = new TextBlock
+            {
+                Text = tested.Length == 0 ? "未测速" : $"{tested.Min()} ms",
+                FontSize = tested.Length == 0 ? 10 : 10.5,
+                TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : "SystemFillColorSuccessBrush")
             };
 
-            Grid.SetColumn(detail, 1);
+            Grid.SetColumn(label, 1);
+            Grid.SetColumn(count, 2);
+            Grid.SetColumn(latency, 3);
+
+            grid.Children.Add(dot);
             grid.Children.Add(label);
-            grid.Children.Add(detail);
+            grid.Children.Add(count);
+            grid.Children.Add(latency);
             GroupHost.Children.Add(grid);
         }
     }
