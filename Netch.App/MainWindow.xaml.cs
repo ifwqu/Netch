@@ -153,7 +153,7 @@ public sealed partial class MainWindow : Window
 
         _forceReload = force;
         var item = _navItems[tag];
-        if (item.IsChecked)
+        if (item.IsChecked == true)
         {
             _navigationParameter = null;
             _currentTag = tag;
