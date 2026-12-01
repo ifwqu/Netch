@@ -27,7 +27,7 @@
             <ItemContainer
                 AutomationProperties.HelpText="{x:Bind Summary, Mode=OneWay}"
                 AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
-                CornerRadius="14">
+                CornerRadius="10">
                 <ItemContainer.ContextFlyout>
                     <MenuFlyout>
                         <MenuFlyoutItem Click="Edit_Click" Tag="{x:Bind}" Text="{h:Tr Text=Edit}">
@@ -65,7 +65,7 @@
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
-                    CornerRadius="14"
+                    CornerRadius="10"
                     RowSpacing="5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -255,7 +255,7 @@
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
                 ColumnSpacing="18"
-                CornerRadius="18">
+                CornerRadius="12">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -402,7 +402,7 @@
                     Height="71"
                     HorizontalAlignment="Center"
                     Background="{ThemeResource NetchUpdateFill}"
-                    CornerRadius="18">
+                    CornerRadius="12">
                     <FontIcon
                         FontSize="28"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
