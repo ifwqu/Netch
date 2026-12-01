@@ -33,6 +33,8 @@ public sealed partial class OverviewPage : Page
         InitializeComponent();
         CurveHost.SizeChanged += (_, _) => DrawCurve();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
+        // 内容不足一屏时让 body 撑满视口，避免 * 行塌成 0；超出则交给外层滚动
+        PageScroll.SizeChanged += (_, e) => PageBody.MinHeight = Math.Max(0, e.NewSize.Height);
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
@@ -64,7 +66,7 @@ public sealed partial class OverviewPage : Page
         if (narrow)
         {
             MainRightCol.Width = new GridLength(0);
-            MainStackRow.Height = new GridLength(332);
+            MainStackRow.Height = GridLength.Auto;
             Grid.SetRow(SideStack, 1);
             Grid.SetColumn(SideStack, 0);
             Grid.SetColumnSpan(SideStack, 2);

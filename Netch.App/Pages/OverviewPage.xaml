@@ -16,7 +16,13 @@
             <Border x:Name="CautionProbe" Background="{ThemeResource SystemFillColorCautionBrush}" />
         </StackPanel>
 
-        <Grid>
+        <ScrollViewer
+            x:Name="PageScroll"
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Auto">
+        <Grid x:Name="PageBody">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -331,6 +337,8 @@
 
                 <!--  实时连接  -->
                 <Border
+                    x:Name="ConnectionCard"
+                    MinHeight="268"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
@@ -448,13 +456,13 @@
                                 </Border>
                                 <TextBlock
                                     HorizontalAlignment="Center"
-                                    FontSize="12.5"
+                                    FontSize="13"
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Text="暂无活跃连接" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
-                                    FontSize="10.5"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="启动场景后，这里会按进程显示每条流量的走向" />
                             </StackPanel>
@@ -643,5 +651,6 @@
                 </StackPanel>
             </Grid>
         </Grid>
+        </ScrollViewer>
     </Grid>
 </Page>
