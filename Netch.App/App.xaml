@@ -348,6 +348,102 @@
                 <Setter Property="BorderBrush" Value="{ThemeResource SystemFillColorCriticalBrush}" />
             </Style>
 
+            <!-- Segmented control: a pill-shaped track hosting equal-weight segment buttons. -->
+            <Style x:Key="NetchSegmentedHost" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="7" />
+                <Setter Property="Padding" Value="2" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="NetchSegment" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="5" />
+                <Setter Property="Padding" Value="10,3" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="NetchSegmentActive" TargetType="Button" BasedOn="{StaticResource NetchSegment}">
+                <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+
+            <!-- Compact metric card used by the connections dashboard strip. -->
+            <Style x:Key="NetchStatCard" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="12,7" />
+                <Setter Property="MinWidth" Value="96" />
+            </Style>
+            <Style x:Key="NetchStatLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+            <Style x:Key="NetchStatValue" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="19" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+            </Style>
+            <Style x:Key="NetchStatValueAccent" TargetType="TextBlock" BasedOn="{StaticResource NetchStatValue}">
+                <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="NetchStatUnit" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Margin" Value="0,0,0,2" />
+            </Style>
+            <Style x:Key="NetchStatIcon" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <!-- Small protocol / tag badge used inside dense list rows. -->
+            <Style x:Key="NetchProtoBadge" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Padding" Value="5,1" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+
+            <!-- Connection liveness dot. -->
+            <Style x:Key="NetchDotActive" TargetType="Border">
+                <Setter Property="Width" Value="6" />
+                <Setter Property="Height" Value="6" />
+                <Setter Property="CornerRadius" Value="3" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Background" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+            </Style>
+            <Style x:Key="NetchDotIdle" TargetType="Border" BasedOn="{StaticResource NetchDotActive}">
+                <Setter Property="Background" Value="{ThemeResource ControlStrongStrokeColorDefaultBrush}" />
+            </Style>
+
+            <!-- Empty-state placeholder stack. -->
+            <Style x:Key="NetchEmptyIcon" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+            </Style>
+
+            <!-- Step connector that is already completed in a wizard. -->
+            <Style x:Key="NetchDividerDone" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="Opacity" Value="0.55" />
+            </Style>
+
             <!-- Let Mica show through the navigation pane. -->
             <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="Transparent" />
             <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent" />

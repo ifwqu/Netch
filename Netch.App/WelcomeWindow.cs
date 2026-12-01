@@ -27,8 +27,8 @@ namespace Netch.App;
 
 internal sealed class WelcomeWindow : Window
 {
-    private const int WindowWidth = 700;
-    private const int WindowHeight = 500;
+    private const int WindowWidth = 790;
+    private const int WindowHeight = 560;
 
     private enum ImportSourceTab
     {
@@ -151,7 +151,7 @@ internal sealed class WelcomeWindow : Window
         var bar = Split(drag, _skip);
         _root = Body(bar, new Grid
         {
-            Margin = new Thickness(24, 10, 24, 20),
+            Margin = new Thickness(26, 12, 26, 22),
             Children = { Body(_steps, PlaceBodyAndFooter()) }
         });
         if (!Microsoft.UI.Composition.SystemBackdrops.MicaController.IsSupported())
@@ -250,7 +250,7 @@ internal sealed class WelcomeWindow : Window
     {
         ClearStepReferences();
 
-        var steps = new Grid { Name = "WizardSteps", ColumnSpacing = 8 };
+        var steps = new Grid { Name = "WizardSteps", ColumnSpacing = 10 };
         var names = new[] { T("Nodes", "节点"), T("Accelerate", "加速"), T("Finish", "完成") };
         for (var i = 0; i < names.Length; i++)
         {
@@ -273,10 +273,11 @@ internal sealed class WelcomeWindow : Window
             var circle = new Border
             {
                 Style = Resource<Style>(i < _step ? "NetchStepDone" : i == _step ? "NetchStepCurrent" : "NetchStep"),
-                Width = 24, Height = 24, Child = badge
+                Width = 26, Height = 26, Child = badge
             };
             var label = Row(circle, Text(names[i], 14, i == _step, secondary: i > _step));
-            label.Spacing = 8;
+            label.Spacing = 9;
+            label.VerticalAlignment = VerticalAlignment.Center;
 
             if (i < _step)
             {
@@ -305,7 +306,10 @@ internal sealed class WelcomeWindow : Window
             if (i < names.Length - 1)
                 AddStep(new Border
                 {
-                    Style = Resource<Style>("NetchDivider"), Height = 1, VerticalAlignment = VerticalAlignment.Center
+                    Style = Resource<Style>(i < _step ? "NetchDividerDone" : "NetchDivider"),
+                    Height = 1,
+                    Margin = new Thickness(2, 0, 2, 0),
+                    VerticalAlignment = VerticalAlignment.Center
                 }, new GridLength(1, GridUnitType.Star));
         }
         _steps.Content = steps;
@@ -327,6 +331,12 @@ internal sealed class WelcomeWindow : Window
         back.MinWidth = _step == 0 ? 94 : 82;
         next.MinWidth = _step == 2 ? 118 : 86;
 
+        var stepLabel = Caption(TF("Step {0} of {1}", "第 {0} 步 / 共 {1} 步", _step + 1, 3));
+        stepLabel.VerticalAlignment = VerticalAlignment.Center;
+        var footerLeft = Row(back, stepLabel);
+        footerLeft.Spacing = 12;
+        footerLeft.VerticalAlignment = VerticalAlignment.Center;
+
         if (_step == 0)
         {
             _readyPillText = Text("", 12.5);
@@ -339,11 +349,11 @@ internal sealed class WelcomeWindow : Window
             UpdateReadyPill();
             var right = Row(_readyPill, next);
             right.Spacing = 10;
-            _footer.Content = Split(back, right);
+            _footer.Content = Split(footerLeft, right);
         }
         else
         {
-            _footer.Content = Split(back, next);
+            _footer.Content = Split(footerLeft, next);
         }
 
         _body.Content = _step switch
@@ -362,7 +372,14 @@ internal sealed class WelcomeWindow : Window
             SourceTabButton(ImportSourceTab.Clipboard, Icons.Paste, T("Clipboard", "剪贴板")),
             SourceTabButton(ImportSourceTab.Manual, Icons.Add, T("Add manually", "手动添加")));
         tabs.Name = "ImportSourceTabs";
-        tabs.Spacing = 6;
+        tabs.Spacing = 2;
+
+        var segmented = new Border
+        {
+            Style = Resource<Style>("NetchSegmentedHost"),
+            Child = tabs,
+            HorizontalAlignment = HorizontalAlignment.Left
+        };
 
         var divider = new Border
         {
@@ -401,8 +418,10 @@ internal sealed class WelcomeWindow : Window
         UpdateStatusStrip();
 
         var step = Stack(
-            WizardTitle(T("Choose node source", "选择节点来源")),
-            tabs,
+            WizardTitle(T("Choose node source", "选择节点来源"),
+                T("Import a subscription, pick a Clash file, paste a share link, or add one node manually.",
+                    "从订阅链接导入、选择 Clash 文件、粘贴分享内容，或手动添加单个节点。")),
+            segmented,
             divider,
             _sourceContent,
             _statusStrip);
@@ -415,7 +434,8 @@ internal sealed class WelcomeWindow : Window
         var button = new Button
         {
             Content = IconContent(glyph, label, 13, 6),
-            Height = 33
+            Style = Resource<Style>("NetchSegment"),
+            Height = 32
         };
         AutomationProperties.SetName(button, label);
         button.Click += (_, _) =>
@@ -432,7 +452,7 @@ internal sealed class WelcomeWindow : Window
     private void RefreshImportTab()
     {
         foreach (var (tab, button) in _tabButtons)
-            button.Style = Resource<Style>(tab == _sourceTab ? "NetchWizardTabActive" : "NetchWizardTab");
+            button.Style = Resource<Style>(tab == _sourceTab ? "NetchSegmentActive" : "NetchSegment");
 
         if (_sourceContent == null)
             return;
@@ -869,7 +889,11 @@ internal sealed class WelcomeWindow : Window
         _programsBody = new Grid();
         PopulateProgramsBody();
 
-        var layout = Body(WizardTitle(T("Choose what to accelerate", "选择加速对象")), modeSelector, _programsBody);
+        var layout = Body(
+            WizardTitle(T("Choose what to accelerate", "选择加速对象"),
+                T("Process mode targets selected apps; web proxy handles browser traffic; TUN takes over the whole device.",
+                    "进程模式只加速选中的应用；网页代理接管浏览器流量；TUN 接管整台设备的全部流量。")),
+            modeSelector, _programsBody);
         layout.RowSpacing = 11;
         return layout;
     }
@@ -1311,7 +1335,9 @@ internal sealed class WelcomeWindow : Window
         RefreshConfirmNodes();
         UpdateConfirmTestState(DelayTestHelper.IsTesting, DelayTestHelper.CurrentCompleted, DelayTestHelper.CurrentTotal);
 
-        var step = Stack(WizardTitle(T("Confirm your first scene", "确认你的第一个场景")),
+        var step = Stack(WizardTitle(T("Confirm your first scene", "确认你的第一个场景"),
+                T("Pick a node, give the scene a name, and connect right away if you like.",
+                    "选择节点、给场景起个名字，也可以顺手设为开机自动连接。")),
             previewCard, nameField, nodeField, autoRow);
         step.Spacing = 12;
         return step;
@@ -1441,8 +1467,19 @@ internal sealed class WelcomeWindow : Window
             UpdateConfirmTestState(isTesting, completed, total);
     });
 
-    private static Grid WizardTitle(string label) =>
-        new() { Name = "WizardTitle", Height = 27, Children = { Text(label, 20, true) } };
+    private static StackPanel WizardTitle(string label, string? subtitle = null)
+    {
+        var stack = new StackPanel { Name = "WizardTitle", Spacing = 0 };
+        stack.Children.Add(Text(label, 20, strong: true));
+        if (!string.IsNullOrEmpty(subtitle))
+        {
+            var hint = Caption(subtitle);
+            hint.TextWrapping = TextWrapping.Wrap;
+            stack.Children.Add(hint);
+        }
+
+        return stack;
+    }
 
     private static StackPanel WizardField(string label, UIElement control)
     {

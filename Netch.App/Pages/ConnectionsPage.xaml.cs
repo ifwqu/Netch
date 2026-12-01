@@ -46,6 +46,16 @@ public sealed class ConnectionRowVm : INotifyPropertyChanged
     public ProcessConnectionSnapshot Snapshot { get; private set; }
     public ulong Id { get; private set; }
 
+    /// <summary>
+    ///     Green liveness dot shown while the connection is still open.
+    /// </summary>
+    public Visibility ActiveDotVisibility => Snapshot.IsActive ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>
+    ///     Muted dot shown for connections that already closed.
+    /// </summary>
+    public Visibility IdleDotVisibility => Snapshot.IsActive ? Visibility.Collapsed : Visibility.Visible;
+
     public string ProcessTitle
     {
         get => _processTitle;
@@ -113,6 +123,9 @@ public sealed class ConnectionRowVm : INotifyPropertyChanged
         DownloadRateDisplay = snapshot.IsActive ? FormatSingleSpeed(snapshot.DownSpeedBps) : "-";
         TrafficDisplay = Format.Bytes(snapshot.UpBytes + snapshot.DownBytes);
         DurationDisplay = snapshot.IsActive ? Format.Elapsed(snapshot.Duration) : snapshot.State;
+
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActiveDotVisibility)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IdleDotVisibility)));
     }
 
     internal static string FormatRuleDisplay(ProcessConnectionSnapshot snapshot) => snapshot.IsDirect
@@ -232,6 +245,14 @@ public sealed partial class ConnectionsPage : Page
     private readonly Button _tabConnections;
     private readonly Button _tabLogs;
     private readonly TextBlock _telemetryText;
+    private readonly TextBlock _statActiveValue;
+    private readonly TextBlock _statActiveUnit;
+    private readonly TextBlock _statUploadValue;
+    private readonly TextBlock _statUploadUnit;
+    private readonly TextBlock _statDownloadValue;
+    private readonly TextBlock _statDownloadUnit;
+    private readonly TextBlock _statTrafficValue;
+    private readonly TextBlock _statTrafficUnit;
     private readonly ToggleSwitch _trackUnmatchedToggle;
     private readonly ToggleSwitch _writeLogToggle;
     private readonly InfoBar _feedbackBar;
@@ -267,6 +288,7 @@ public sealed partial class ConnectionsPage : Page
     private readonly Button _clearClosedBtn;
     private readonly ListView _connList;
     private readonly TextBlock _connEmptyText;
+    private readonly StackPanel _connEmptyPanel;
 
     // View 2 (Connection Logs) controls
     private readonly Grid _logsPane = new() { RowSpacing = 8 };
@@ -281,6 +303,7 @@ public sealed partial class ConnectionsPage : Page
     private readonly ToggleButton _logFollowToggle;
     private readonly ListView _logList;
     private readonly TextBlock _logEmptyText;
+    private readonly StackPanel _logEmptyPanel;
 
     // Right Inspector drawer (Scheme A + D)
     private readonly Border _inspectorCard;
@@ -318,13 +341,13 @@ public sealed partial class ConnectionsPage : Page
 
         _tabConnections = new Button
         {
-            Style = Resource<Style>("NetchWizardTabActive"),
+            Style = Resource<Style>("NetchSegmentActive"),
             Padding = TabButtonPadding,
             VerticalAlignment = VerticalAlignment.Center
         };
         _tabLogs = new Button
         {
-            Style = Resource<Style>("NetchWizardTab"),
+            Style = Resource<Style>("NetchSegment"),
             Padding = TabButtonPadding,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -333,10 +356,11 @@ public sealed partial class ConnectionsPage : Page
 
         _telemetryText = Caption(string.Empty);
         _telemetryText.FontFamily = new FontFamily("Consolas");
-        _telemetryText.FontSize = 12;
-        _telemetryText.MaxWidth = 230;
+        _telemetryText.FontSize = 11.5;
+        _telemetryText.MaxWidth = 320;
         _telemetryText.TextTrimming = TextTrimming.CharacterEllipsis;
         _telemetryText.VerticalAlignment = VerticalAlignment.Center;
+        _telemetryText.Text = T("Idle", "未启动");
 
         _trackUnmatchedToggle = CompactToggle(new ToggleSwitch());
         _trackUnmatchedToggle.IsOn = _tracker.TrackUnmatched;
@@ -365,13 +389,49 @@ public sealed partial class ConnectionsPage : Page
         ToolTipService.SetToolTip(_writeLogToggle, writeLogTip);
         ToolTipService.SetToolTip(writeLogLabel, writeLogTip);
 
-        var headerMain = Row(Text(T("Connections", "连接"), 24, strong: true), _tabConnections, _tabLogs);
-        headerMain.Spacing = 8;
+        var viewTabs = Row(_tabConnections, _tabLogs);
+        viewTabs.Spacing = 2;
+
+        var viewSwitch = new Border
+        {
+            Style = Resource<Style>("NetchSegmentedHost"),
+            Child = viewTabs,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+
+        var titleStack = Stack(Text(T("Connections", "连接"), 24, strong: true), _telemetryText);
+        titleStack.Spacing = 0;
+
+        var headerMain = Row(titleStack, viewSwitch);
+        headerMain.Spacing = 16;
+        headerMain.VerticalAlignment = VerticalAlignment.Center;
+
         var headerRight = Row(
             Row(unmatchedLabel, _trackUnmatchedToggle),
             Row(writeLogLabel, _writeLogToggle));
         headerRight.Spacing = 12;
         var topBar = Split(headerMain, headerRight, 12);
+
+        // Live metric strip: the page's "at a glance" summary row.
+        var statStrip = new Grid { ColumnSpacing = 10 };
+        for (var i = 0; i < 4; i++)
+            statStrip.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var activeCard = StatCard(T("Active connections", "活跃连接"), Icons.Shield,
+            out _statActiveValue, out _statActiveUnit, accent: true);
+        statStrip.Children.Add(activeCard);
+
+        var uploadCard = StatCard(T("Upload", "上传"), Icons.ArrowUp, out _statUploadValue, out _statUploadUnit);
+        Grid.SetColumn(uploadCard, 1);
+        statStrip.Children.Add(uploadCard);
+
+        var downloadCard = StatCard(T("Download", "下载"), Icons.ArrowDown, out _statDownloadValue, out _statDownloadUnit);
+        Grid.SetColumn(downloadCard, 2);
+        statStrip.Children.Add(downloadCard);
+
+        var trafficCard = StatCard(T("Total traffic", "累计流量"), Icons.Cloud, out _statTrafficValue, out _statTrafficUnit);
+        Grid.SetColumn(trafficCard, 3);
+        statStrip.Children.Add(trafficCard);
 
         _feedbackBar = new InfoBar { IsOpen = false, IsClosable = true };
 
@@ -454,9 +514,14 @@ public sealed partial class ConnectionsPage : Page
         AutomationProperties.SetName(_clearClosedBtn, T("Clear closed connections", "清空已关闭连接"));
         ToolTipService.SetToolTip(_clearClosedBtn, T("Clear closed connections", "清空已关闭连接"));
 
-        var connToolbarLeft = Row(_connFilterActiveBtn, _connFilterClosedBtn, _connFilterAllBtn);
-        connToolbarLeft.Spacing = 4;
-        var connToolbarRight = Row(_telemetryText, _pauseBtn, _closeAllBtn, _clearClosedBtn);
+        var connFilterTabs = Row(_connFilterActiveBtn, _connFilterClosedBtn, _connFilterAllBtn);
+        connFilterTabs.Spacing = 2;
+        var connToolbarLeft = new Border
+        {
+            Style = Resource<Style>("NetchSegmentedHost"),
+            Child = connFilterTabs
+        };
+        var connToolbarRight = Row(_pauseBtn, _closeAllBtn, _clearClosedBtn);
         connToolbarRight.Spacing = 6;
         var connFiltersRight = Row(_connRouteBox, _connProtocolBox);
         connFiltersRight.Spacing = 6;
@@ -516,7 +581,9 @@ public sealed partial class ConnectionsPage : Page
 
         _connEmptyText = Caption(string.Empty);
         _connEmptyText.HorizontalAlignment = HorizontalAlignment.Center;
-        _connEmptyText.VerticalAlignment = VerticalAlignment.Center;
+        _connEmptyText.TextAlignment = TextAlignment.Center;
+        _connEmptyText.TextWrapping = TextWrapping.Wrap;
+        _connEmptyPanel = EmptyState(Icons.NetworkPort, _connEmptyText);
 
         var connHeaderStrip = BuildConnectionHeaderStrip();
         UpdateConnectionSortHeaders();
@@ -528,7 +595,7 @@ public sealed partial class ConnectionsPage : Page
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = new GridLength(1, GridUnitType.Star) }
             },
-            Children = { connHeaderStrip, new Grid { Children = { _connList, _connEmptyText } } }
+            Children = { connHeaderStrip, new Grid { Children = { _connList, _connEmptyPanel } } }
         };
         Grid.SetRow((FrameworkElement)connTableSurface.Children[1], 1);
 
@@ -595,8 +662,13 @@ public sealed partial class ConnectionsPage : Page
         AutomationProperties.SetName(clearLogBtn, T("Clear log buffer", "清空日志"));
         ToolTipService.SetToolTip(clearLogBtn, T("Clear log buffer", "清空日志"));
 
-        var logToolbarLeft = Row(_logActionAllBtn, _logActionProxyBtn, _logActionBypassBtn, _logActionCloseBtn, _logActionErrorBtn);
-        logToolbarLeft.Spacing = 4;
+        var logFilterTabs = Row(_logActionAllBtn, _logActionProxyBtn, _logActionBypassBtn, _logActionCloseBtn, _logActionErrorBtn);
+        logFilterTabs.Spacing = 2;
+        var logToolbarLeft = new Border
+        {
+            Style = Resource<Style>("NetchSegmentedHost"),
+            Child = logFilterTabs
+        };
         var logToolbarRight = Row(_logDedupToggle, _logFollowToggle, exportBtn, clearLogBtn);
         logToolbarRight.Spacing = 6;
         var logToolbarRow1 = Split(logToolbarLeft, logToolbarRight, 8);
@@ -646,7 +718,9 @@ public sealed partial class ConnectionsPage : Page
 
         _logEmptyText = Caption(string.Empty);
         _logEmptyText.HorizontalAlignment = HorizontalAlignment.Center;
-        _logEmptyText.VerticalAlignment = VerticalAlignment.Center;
+        _logEmptyText.TextAlignment = TextAlignment.Center;
+        _logEmptyText.TextWrapping = TextWrapping.Wrap;
+        _logEmptyPanel = EmptyState(Icons.Log, _logEmptyText);
 
         var logHeaderStrip = BuildLogHeaderStrip();
         var logTableSurface = new Grid
@@ -657,7 +731,7 @@ public sealed partial class ConnectionsPage : Page
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = new GridLength(1, GridUnitType.Star) }
             },
-            Children = { logHeaderStrip, new Grid { Children = { _logList, _logEmptyText } } }
+            Children = { logHeaderStrip, new Grid { Children = { _logList, _logEmptyPanel } } }
         };
         Grid.SetRow((FrameworkElement)logTableSurface.Children[1], 1);
 
@@ -726,7 +800,7 @@ public sealed partial class ConnectionsPage : Page
         };
         Grid.SetColumn(_inspectorCard, 1);
 
-        Content = Ui.Page(Body(topBar, _feedbackBar, _hotRuleBanner, mainWorkspace));
+        Content = Ui.Page(Body(topBar, statStrip, _feedbackBar, _hotRuleBanner, mainWorkspace));
         UpdateSubFilterTabs();
         UpdateLogActionTabs();
         RefreshAll();
@@ -817,8 +891,8 @@ public sealed partial class ConnectionsPage : Page
         _activeView = viewIndex;
         _connectionsPane.Visibility = viewIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
         _logsPane.Visibility = viewIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
-        _tabConnections.Style = Resource<Style>(viewIndex == 0 ? "NetchWizardTabActive" : "NetchWizardTab");
-        _tabLogs.Style = Resource<Style>(viewIndex == 1 ? "NetchWizardTabActive" : "NetchWizardTab");
+        _tabConnections.Style = Resource<Style>(viewIndex == 0 ? "NetchSegmentActive" : "NetchSegment");
+        _tabLogs.Style = Resource<Style>(viewIndex == 1 ? "NetchSegmentActive" : "NetchSegment");
         CollapseInspector();
         if (viewIndex == 0)
             RefreshConnections();
@@ -873,6 +947,7 @@ public sealed partial class ConnectionsPage : Page
 
         _closeAllBtn.IsEnabled = _tracker.IsProcessModeActive && active.Any(c => c.CanClose);
         _clearClosedBtn.IsEnabled = closed.Count > 0;
+        UpdateStatStrip();
         if (_pauseBtnPausedState != _tracker.IsPaused)
         {
             _pauseBtnPausedState = _tracker.IsPaused;
@@ -1054,7 +1129,7 @@ public sealed partial class ConnectionsPage : Page
                     ? T("Monitoring direct traffic — waiting for local process activity...", "正在监控直连流量，等待本机进程产生网络活动…")
                     : T("No matching connections", "暂无匹配的连接")
                 : T("Start a Process mode scene to view live connections.", "启动进程模式场景后将在此显示实时连接。");
-        _connEmptyText.Visibility = _connRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _connEmptyPanel.Visibility = _connRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void RefreshLogs()
@@ -1107,7 +1182,7 @@ public sealed partial class ConnectionsPage : Page
             : _tracker.Events.Count == 0
                 ? T("No connection log entries yet", "暂无连接日志记录")
                 : T("No matching log entries", "暂无符合筛选条件的记录");
-        _logEmptyText.Visibility = _logRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _logEmptyPanel.Visibility = _logRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         if (_logFollowToggle.IsChecked == true)
             ScrollLogsToEnd();
@@ -1167,7 +1242,7 @@ public sealed partial class ConnectionsPage : Page
         if (!appendedAny)
             return;
 
-        _logEmptyText.Visibility = Visibility.Collapsed;
+        _logEmptyPanel.Visibility = Visibility.Collapsed;
         if (_logFollowToggle.IsChecked == true)
             ScrollLogsToEnd();
     }
@@ -1180,9 +1255,9 @@ public sealed partial class ConnectionsPage : Page
 
     private void UpdateSubFilterTabs()
     {
-        _connFilterActiveBtn.Style = Resource<Style>(_connStateFilter == 0 ? "NetchWizardTabActive" : "NetchWizardTab");
-        _connFilterClosedBtn.Style = Resource<Style>(_connStateFilter == 1 ? "NetchWizardTabActive" : "NetchWizardTab");
-        _connFilterAllBtn.Style = Resource<Style>(_connStateFilter == 2 ? "NetchWizardTabActive" : "NetchWizardTab");
+        _connFilterActiveBtn.Style = Resource<Style>(_connStateFilter == 0 ? "NetchSegmentActive" : "NetchSegment");
+        _connFilterClosedBtn.Style = Resource<Style>(_connStateFilter == 1 ? "NetchSegmentActive" : "NetchSegment");
+        _connFilterAllBtn.Style = Resource<Style>(_connStateFilter == 2 ? "NetchSegmentActive" : "NetchSegment");
     }
 
     private void SetLogActionFilter(string filter)
@@ -1194,11 +1269,11 @@ public sealed partial class ConnectionsPage : Page
 
     private void UpdateLogActionTabs()
     {
-        _logActionAllBtn.Style = Resource<Style>(_logActionFilter == "ALL" ? "NetchWizardTabActive" : "NetchWizardTab");
-        _logActionProxyBtn.Style = Resource<Style>(_logActionFilter == "PROXY" ? "NetchWizardTabActive" : "NetchWizardTab");
-        _logActionBypassBtn.Style = Resource<Style>(_logActionFilter == "BYPASS" ? "NetchWizardTabActive" : "NetchWizardTab");
-        _logActionCloseBtn.Style = Resource<Style>(_logActionFilter == "CLOSE" ? "NetchWizardTabActive" : "NetchWizardTab");
-        _logActionErrorBtn.Style = Resource<Style>(_logActionFilter == "ERROR" ? "NetchWizardTabActive" : "NetchWizardTab");
+        _logActionAllBtn.Style = Resource<Style>(_logActionFilter == "ALL" ? "NetchSegmentActive" : "NetchSegment");
+        _logActionProxyBtn.Style = Resource<Style>(_logActionFilter == "PROXY" ? "NetchSegmentActive" : "NetchSegment");
+        _logActionBypassBtn.Style = Resource<Style>(_logActionFilter == "BYPASS" ? "NetchSegmentActive" : "NetchSegment");
+        _logActionCloseBtn.Style = Resource<Style>(_logActionFilter == "CLOSE" ? "NetchSegmentActive" : "NetchSegment");
+        _logActionErrorBtn.Style = Resource<Style>(_logActionFilter == "ERROR" ? "NetchSegmentActive" : "NetchSegment");
     }
 
     private void TogglePause()
@@ -1588,11 +1663,124 @@ public sealed partial class ConnectionsPage : Page
         var btn = new Button
         {
             Content = label,
-            Style = Resource<Style>("NetchWizardTab"),
+            Style = Resource<Style>("NetchSegment"),
             Padding = CompactButtonPadding
         };
         btn.Click += (_, _) => onClick();
         return btn;
+    }
+
+    /// <summary>
+    ///     Builds one metric card for the live statistics strip.
+    /// </summary>
+    private Border StatCard(string label, string glyph, out TextBlock value, out TextBlock unit, bool accent = false)
+    {
+        value = new TextBlock { Text = "—" };
+        value.Style = Resource<Style>(accent ? "NetchStatValueAccent" : "NetchStatValue");
+
+        unit = new TextBlock { Text = string.Empty };
+        unit.Style = Resource<Style>("NetchStatUnit");
+
+        var valueRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+        valueRow.Children.Add(value);
+        valueRow.Children.Add(unit);
+
+        var labelRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5 };
+        labelRow.Children.Add(new FontIcon { Glyph = glyph, Style = Resource<Style>("NetchStatIcon") });
+        var labelText = new TextBlock { Text = label };
+        labelText.Style = Resource<Style>("NetchStatLabel");
+        labelRow.Children.Add(labelText);
+
+        var content = Stack(labelRow, valueRow);
+        content.Spacing = 1;
+
+        return new Border
+        {
+            Style = Resource<Style>("NetchStatCard"),
+            Child = content,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+    }
+
+    /// <summary>
+    ///     Centered icon + message placeholder shown when a list has no rows.
+    /// </summary>
+    private static StackPanel EmptyState(string glyph, TextBlock message)
+    {
+        return new StackPanel
+        {
+            Spacing = 8,
+            MaxWidth = 380,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Children =
+            {
+                new FontIcon { Glyph = glyph, Style = Resource<Style>("NetchEmptyIcon") },
+                message
+            }
+        };
+    }
+
+    private void UpdateStatStrip()
+    {
+        _statActiveValue.Text = _tracker.ActiveConnections.Count.ToString();
+        _statActiveUnit.Text = T("open", "条");
+
+        ulong upSpeed = 0, downSpeed = 0, totalBytes = 0;
+        var live = false;
+
+        if (_tracker.IsProcessModeActive)
+        {
+            upSpeed = _tracker.TotalUpSpeedBps;
+            downSpeed = _tracker.TotalDownSpeedBps;
+            totalBytes = _tracker.TotalUpBytes + _tracker.TotalDownBytes;
+            live = true;
+        }
+        else if (_tracker.TrackUnmatched)
+        {
+            upSpeed = _tracker.DirectUpSpeedBps;
+            downSpeed = _tracker.DirectDownSpeedBps;
+            live = true;
+        }
+
+        ApplyRate(_statUploadValue, _statUploadUnit, upSpeed, live);
+        ApplyRate(_statDownloadValue, _statDownloadUnit, downSpeed, live);
+        ApplyBytes(_statTrafficValue, _statTrafficUnit, totalBytes, live);
+    }
+
+    private static void ApplyRate(TextBlock value, TextBlock unit, ulong bytesPerSecond, bool live)
+    {
+        if (!live)
+        {
+            value.Text = "—";
+            unit.Text = string.Empty;
+            return;
+        }
+
+        var (number, suffix) = SplitUnit(Format.Bytes(bytesPerSecond));
+        value.Text = number;
+        unit.Text = suffix.Length == 0 ? "/s" : $"{suffix}/s";
+    }
+
+    private static void ApplyBytes(TextBlock value, TextBlock unit, ulong bytes, bool live)
+    {
+        if (!live)
+        {
+            value.Text = "—";
+            unit.Text = string.Empty;
+            return;
+        }
+
+        var (number, suffix) = SplitUnit(Format.Bytes(bytes));
+        value.Text = number;
+        unit.Text = suffix;
+    }
+
+    private static (string Number, string Suffix) SplitUnit(string formatted)
+    {
+        var text = formatted.Trim();
+        var index = text.LastIndexOf(' ');
+        return index > 0 ? (text[..index], text[(index + 1)..]) : (text, string.Empty);
     }
 
     private Grid BuildConnectionHeaderStrip() => new()
@@ -1601,6 +1789,7 @@ public sealed partial class ConnectionsPage : Page
         ColumnSpacing = 6,
         ColumnDefinitions =
         {
+            new ColumnDefinition { Width = new GridLength(12) },
             new ColumnDefinition { Width = new GridLength(1.15, GridUnitType.Star) },
             new ColumnDefinition { Width = new GridLength(50) },
             new ColumnDefinition { Width = new GridLength(1.3, GridUnitType.Star) },
@@ -1612,14 +1801,14 @@ public sealed partial class ConnectionsPage : Page
         },
         Children =
         {
-            SortableHeaderCol(T("Process", "进程"), 0, ConnectionSortColumn.Process),
-            SortableHeaderCol(T("Proto", "协议"), 1, ConnectionSortColumn.Protocol),
-            SortableHeaderCol(T("Target", "目标"), 2, ConnectionSortColumn.Target),
-            SortableHeaderCol(T("Rule", "规则"), 3, ConnectionSortColumn.Rule),
-            SortableHeaderCol(T("Upload", "上传"), 4, ConnectionSortColumn.Upload, HorizontalAlignment.Right),
-            SortableHeaderCol(T("Download", "下载"), 5, ConnectionSortColumn.Download, HorizontalAlignment.Right),
-            SortableHeaderCol(T("Traffic", "流量"), 6, ConnectionSortColumn.Traffic, HorizontalAlignment.Right),
-            SortableHeaderCol(T("Time", "时长"), 7, ConnectionSortColumn.Duration, HorizontalAlignment.Right)
+            SortableHeaderCol(T("Process", "进程"), 1, ConnectionSortColumn.Process),
+            SortableHeaderCol(T("Proto", "协议"), 2, ConnectionSortColumn.Protocol),
+            SortableHeaderCol(T("Target", "目标"), 3, ConnectionSortColumn.Target),
+            SortableHeaderCol(T("Rule", "规则"), 4, ConnectionSortColumn.Rule),
+            SortableHeaderCol(T("Upload", "上传"), 5, ConnectionSortColumn.Upload, HorizontalAlignment.Right),
+            SortableHeaderCol(T("Download", "下载"), 6, ConnectionSortColumn.Download, HorizontalAlignment.Right),
+            SortableHeaderCol(T("Traffic", "流量"), 7, ConnectionSortColumn.Traffic, HorizontalAlignment.Right),
+            SortableHeaderCol(T("Time", "时长"), 8, ConnectionSortColumn.Duration, HorizontalAlignment.Right)
         }
     };
 
@@ -1820,6 +2009,7 @@ public sealed partial class ConnectionsPage : Page
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
             <Grid ColumnSpacing="6">
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="12" />
                     <ColumnDefinition Width="1.15*" />
                     <ColumnDefinition Width="50" />
                     <ColumnDefinition Width="1.3*" />
@@ -1829,21 +2019,46 @@ public sealed partial class ConnectionsPage : Page
                     <ColumnDefinition Width="70" />
                     <ColumnDefinition Width="66" />
                 </Grid.ColumnDefinitions>
-                <Grid ColumnSpacing="4">
+
+                <Grid VerticalAlignment="Center">
+                    <Border Width="6" Height="6" CornerRadius="3" VerticalAlignment="Center"
+                            Background="{ThemeResource SystemFillColorSuccessBrush}"
+                            Visibility="{Binding ActiveDotVisibility}" />
+                    <Border Width="6" Height="6" CornerRadius="3" VerticalAlignment="Center"
+                            Background="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+                            Visibility="{Binding IdleDotVisibility}" />
+                </Grid>
+
+                <Grid Grid.Column="1" ColumnSpacing="5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock FontFamily="Consolas" FontSize="12" Text="{Binding ProcessTitle}" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="10.5" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" Text="{Binding PidSubtitle}" />
+                    <TextBlock FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                               Text="{Binding ProcessTitle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="10.5" VerticalAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="{Binding PidSubtitle}" />
                 </Grid>
-                <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="12" Text="{Binding Protocol}" />
-                <TextBlock Grid.Column="2" FontFamily="Consolas" FontSize="12" Text="{Binding Endpoint}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="3" FontFamily="Consolas" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding RuleDisplay}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="4" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" Text="{Binding UploadRateDisplay}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="5" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" Text="{Binding DownloadRateDisplay}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="6" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" Text="{Binding TrafficDisplay}" />
-                <TextBlock Grid.Column="7" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding DurationDisplay}" />
+
+                <Border Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="4" Padding="5,1">
+                    <TextBlock FontFamily="Consolas" FontSize="10.5"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Protocol}" />
+                </Border>
+
+                <TextBlock Grid.Column="3" FontFamily="Consolas" FontSize="11.5" VerticalAlignment="Center"
+                           Text="{Binding Endpoint}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="4" FontSize="11.5" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{Binding RuleDisplay}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="5" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Text="{Binding UploadRateDisplay}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="6" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Text="{Binding DownloadRateDisplay}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="7" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding TrafficDisplay}" />
+                <TextBlock Grid.Column="8" FontFamily="Consolas" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="{Binding DurationDisplay}" />
             </Grid>
         </DataTemplate>
         """);
