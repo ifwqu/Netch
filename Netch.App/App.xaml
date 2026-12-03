@@ -11,85 +11,87 @@
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <!--  强调色：电光蓝紫  -->
-                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF4F5FE0" />
-                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FFE8EBFC" />
-                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FFF1F3FD" />
-                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF3D4DC4" />
-                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF3D4DC4" />
+                    <!--  强调色：靛蓝紫（提饱和 + 加深，主色要立得住）  -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF4F46E5" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FFE4E4FD" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FFF0F0FE" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF4338CA" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF4338CA" />
 
                     <!--  三级文字：系统默认 3.3:1 达不到 AA，这里提到 4.8:1  -->
                     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#8F000000" />
 
-                    <SolidColorBrush x:Key="NetchUpdateFill" Color="#E7F0FF" />
-                    <SolidColorBrush x:Key="NetchSuccessFill" Color="#DFF5E7" />
+                    <SolidColorBrush x:Key="NetchUpdateFill" Color="#E6E7FC" />
+                    <SolidColorBrush x:Key="NetchSuccessFill" Color="#DDF4E6" />
                     <SolidColorBrush x:Key="NetchModifiedFill" Color="#FCE6E7" />
-                    <SolidColorBrush x:Key="NetchInfoStroke" Color="#C3D8F7" />
+                    <SolidColorBrush x:Key="NetchInfoStroke" Color="#C7C9F5" />
                     <SolidColorBrush x:Key="NetchWarningFill" Color="#FFF5DC" />
                     <SolidColorBrush x:Key="NetchWarningStroke" Color="#EEDCA4" />
                     <SolidColorBrush x:Key="TrayMenuBackground" Color="#FBFBFC" />
                     <SolidColorBrush x:Key="TrayMenuForeground" Color="#14171C" />
                     <SolidColorBrush x:Key="TrayMenuSecondary" Color="#5B6472" />
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#EEF1F6" />
-                    <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF4F5FE0" />
+                    <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF4F46E5" />
+                    <!--  主卡纯白浮起，次卡/内嵌区轻微灰蓝，靠明度分层  -->
                     <SolidColorBrush x:Key="NetchSurface" Color="#FFFFFFFF" />
-                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FFF6F8FC" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#16101828" />
-                    <SolidColorBrush x:Key="NetchInnerFill" Color="#FFF1F3F7" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#26101828" />
+                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FFF5F5FD" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#1A3E3A63" />
+                    <SolidColorBrush x:Key="NetchInnerFill" Color="#FFF2F3FA" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#2A3E3A63" />
 
-                    <!--  外壳：画布 / 侧栏 / 卡片三层，靠明度与描边分层  -->
-                    <SolidColorBrush x:Key="NetchAppBackground" Color="#FFF3F5F9" />
+                    <!--  外壳：画布偏冷灰，侧栏纯白，选中态用主色淡底，让主色渗透侧栏  -->
+                    <SolidColorBrush x:Key="NetchAppBackground" Color="#FFF4F5FA" />
                     <SolidColorBrush x:Key="NetchSidebarFill" Color="#FFFFFFFF" />
-                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#E2E5E8" />
-                    <SolidColorBrush x:Key="NetchNavForeground" Color="#4C535A" />
-                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#171A1D" />
-                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#E7E9EC" />
-                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#DFE2E6" />
-                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#E7E9EC" />
-                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#616A76" />
-                    <SolidColorBrush x:Key="NetchNavGroupForeground" Color="#616A76" />
+                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#E4E4EE" />
+                    <SolidColorBrush x:Key="NetchNavForeground" Color="#4C4F60" />
+                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#FF4338CA" />
+                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#FFEEEFFD" />
+                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#ECECF6" />
+                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#E2E2F2" />
+                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#E4E4F5" />
+                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#5B5B78" />
+                    <SolidColorBrush x:Key="NetchNavGroupForeground" Color="#7A7A93" />
 
 
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <!--  强调色：深底上提亮的电光蓝紫  -->
-                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF5B6CFF" />
-                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF222A44" />
-                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF1C2233" />
-                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFAFBAFF" />
-                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFAFBAFF" />
+                    <!--  强调色：深底上提亮的靛蓝紫  -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF6C63FF" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF262149" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF1D1938" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFB9B2FF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFB9B2FF" />
 
-                    <SolidColorBrush x:Key="NetchUpdateFill" Color="#16233A" />
-                    <SolidColorBrush x:Key="NetchSuccessFill" Color="#13291D" />
+                    <SolidColorBrush x:Key="NetchUpdateFill" Color="#1D1B3A" />
+                    <SolidColorBrush x:Key="NetchSuccessFill" Color="#14301F" />
                     <SolidColorBrush x:Key="NetchModifiedFill" Color="#33191C" />
-                    <SolidColorBrush x:Key="NetchInfoStroke" Color="#27405F" />
+                    <SolidColorBrush x:Key="NetchInfoStroke" Color="#342F5E" />
                     <SolidColorBrush x:Key="NetchWarningFill" Color="#2E2510" />
                     <SolidColorBrush x:Key="NetchWarningStroke" Color="#513F18" />
                     <SolidColorBrush x:Key="TrayMenuBackground" Color="#191D24" />
                     <SolidColorBrush x:Key="TrayMenuForeground" Color="#F2F5F9" />
                     <SolidColorBrush x:Key="TrayMenuSecondary" Color="#A7B0BE" />
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#242A34" />
-                    <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF5B6CFF" />
-                    <SolidColorBrush x:Key="NetchSurface" Color="#FF141822" />
-                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FF1A1F2B" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#13FFFFFF" />
-                    <SolidColorBrush x:Key="NetchInnerFill" Color="#FF202634" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#21FFFFFF" />
+                    <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF6C63FF" />
+                    <!--  主卡略亮浮起，内嵌区更暗，靠明度分层  -->
+                    <SolidColorBrush x:Key="NetchSurface" Color="#FF161A26" />
+                    <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FF1C2130" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#18FFFFFF" />
+                    <SolidColorBrush x:Key="NetchInnerFill" Color="#FF10141E" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#2AFFFFFF" />
 
-                    <!--  外壳：画布 / 侧栏 / 卡片三层，靠明度与描边分层  -->
-                    <SolidColorBrush x:Key="NetchAppBackground" Color="#FF0A0C12" />
-                    <SolidColorBrush x:Key="NetchSidebarFill" Color="#FF0E1118" />
-                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#23282D" />
-                    <SolidColorBrush x:Key="NetchNavForeground" Color="#A2AAB2" />
-                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#F2F4F6" />
-                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#1E2329" />
-                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#20242A" />
-                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#262B31" />
-                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#2A3037" />
-                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#8A9299" />
-                    <SolidColorBrush x:Key="NetchNavGroupForeground" Color="#8A9299" />
+                    <!--  外壳：画布最暗 / 侧栏居中 / 卡片最亮，选中态用主色淡底  -->
+                    <SolidColorBrush x:Key="NetchAppBackground" Color="#FF080910" />
+                    <SolidColorBrush x:Key="NetchSidebarFill" Color="#FF0E1018" />
+                    <SolidColorBrush x:Key="NetchSidebarStroke" Color="#23242E" />
+                    <SolidColorBrush x:Key="NetchNavForeground" Color="#A2A6B8" />
+                    <SolidColorBrush x:Key="NetchNavSelectedForeground" Color="#FFC4BFFF" />
+                    <SolidColorBrush x:Key="NetchNavSelectedFill" Color="#FF211E3D" />
+                    <SolidColorBrush x:Key="NetchNavHoverFill" Color="#1D1E2B" />
+                    <SolidColorBrush x:Key="NetchNavPressedFill" Color="#242537" />
+                    <SolidColorBrush x:Key="NetchNavBadgeFill" Color="#2A2940" />
+                    <SolidColorBrush x:Key="NetchNavBadgeForeground" Color="#9391B0" />
+                    <SolidColorBrush x:Key="NetchNavGroupForeground" Color="#7E7D99" />
 
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">

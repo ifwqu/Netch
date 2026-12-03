@@ -306,9 +306,10 @@ public sealed partial class OverviewPage : Page
         ScaleTop.Text = Format.Rate((ulong)scale);
         ScaleMid.Text = Format.Rate((ulong)(scale / 2));
 
-        DownCurve.Points = Project(down, width, baseline, scale);
+        var downPoints = Project(down, width, baseline, scale);
+        DownCurve.Points = downPoints;
         UpCurve.Points = Project(up, width, baseline, scale);
-        DownArea.Points = Fill(Project(down, width, baseline, scale), width, baseline);
+        DownArea.Points = Fill(downPoints, width, baseline);
     }
 
     private void ClearCurves()
@@ -327,6 +328,7 @@ public sealed partial class OverviewPage : Page
             return points;
 
         var plot = baseline - 3;
+        // 只绘制真实样本并铺满宽度：启动 10 秒就是 10 个点均匀铺开，不再被 59 个假 0 压成孤峰。
         for (var i = 0; i < series.Count; i++)
         {
             var x = i * width / (series.Count - 1);
@@ -339,10 +341,13 @@ public sealed partial class OverviewPage : Page
 
     private static PointCollection Fill(PointCollection line, double width, double baseline)
     {
-        var area = new PointCollection { new(0, baseline) };
+        if (line.Count == 0)
+            return new PointCollection();
+
+        var area = new PointCollection { new(line[0].X, baseline) };
         foreach (var point in line)
             area.Add(point);
-        area.Add(new Point(width, baseline));
+        area.Add(new Point(line[^1].X, baseline));
         return area;
     }
 

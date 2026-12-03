@@ -43,6 +43,13 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
         _ => 3
     };
 
+    /// <summary>
+    ///     A lone scene used to be stretched to the full window width by ItemsStretch=Fill, leaving a
+    ///     giant card with all its content stuck in the top-left corner. Cap the wall so a single card
+    ///     stays a comfortable size; two or more scenes use the full width.
+    /// </summary>
+    public double WallMaxWidth => Cards.Count <= 1 ? 460d : 100000d;
+
     public bool HasScenes => SceneService.Scenes.Count > 0;
 
     public bool IsEmpty => !HasScenes;
@@ -112,6 +119,7 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasScenes)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEmpty)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WallColumns)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WallMaxWidth)));
     }
 
     private void RefreshSubscriptionCards() => DispatcherQueue.TryEnqueue(() =>

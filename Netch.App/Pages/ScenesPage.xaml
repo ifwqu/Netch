@@ -367,13 +367,16 @@
             </Grid>
 
             <ItemsView
+                x:Name="SceneWall"
                 Grid.Row="3"
                 Margin="0,13,-16,16"
                 Padding="0,0,16,0"
+                HorizontalAlignment="Left"
                 IsItemInvokedEnabled="True"
                 ItemInvoked="SceneWall_ItemInvoked"
                 ItemTemplate="{StaticResource SceneTemplate}"
                 ItemsSource="{x:Bind Cards}"
+                MaxWidth="{x:Bind WallMaxWidth, Mode=OneWay}"
                 SelectionMode="None">
                 <ItemsView.Layout>
                     <UniformGridLayout

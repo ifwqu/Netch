@@ -19,8 +19,10 @@ public sealed partial class Session : ObservableObject
 
     public static Session Current { get; } = new();
 
-    private readonly Queue<double> _rateHistory = new(Enumerable.Repeat(0d, RateHistoryLength));
-    private readonly Queue<double> _uploadHistory = new(Enumerable.Repeat(0d, RateHistoryLength));
+    // 只保存真实采集到的样本；提前填 0 会让曲线变成「一条贴底平线 + 一个孤峰」。
+    // 未满窗口时曲线从左向右生长，满 60 点后滑动。
+    private readonly Queue<double> _rateHistory = new(RateHistoryLength);
+    private readonly Queue<double> _uploadHistory = new(RateHistoryLength);
     private DispatcherQueue _dispatcher = null!;
     private DispatcherQueueTimer _clock = null!;
     private CancellationTokenSource? _probeCts;
@@ -372,11 +374,6 @@ public sealed partial class Session : ObservableObject
         TrafficAvailable = false;
         _rateHistory.Clear();
         _uploadHistory.Clear();
-        for (var i = 0; i < RateHistoryLength; i++)
-        {
-            _rateHistory.Enqueue(0);
-            _uploadHistory.Enqueue(0);
-        }
 
         OnPropertyChanged(nameof(RateHistory));
         OnPropertyChanged(nameof(UploadRateHistory));
@@ -392,9 +389,11 @@ public sealed partial class Session : ObservableObject
         TotalBytes = downloaded;
         _lastUploadedBytes = uploaded;
 
-        _rateHistory.Dequeue();
+        if (_rateHistory.Count == RateHistoryLength)
+            _rateHistory.Dequeue();
         _rateHistory.Enqueue(BytesPerSecond);
-        _uploadHistory.Dequeue();
+        if (_uploadHistory.Count == RateHistoryLength)
+            _uploadHistory.Dequeue();
         _uploadHistory.Enqueue(UploadBytesPerSecond);
         OnPropertyChanged(nameof(RateHistory));
     }

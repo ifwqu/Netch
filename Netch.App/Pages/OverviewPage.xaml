@@ -179,7 +179,7 @@
                                 Glyph="&#xE896;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="10.5"
+                                FontSize="12"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="下行速率" />
                         </StackPanel>
@@ -246,7 +246,7 @@
                                 Glyph="&#xE898;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="10.5"
+                                FontSize="12"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="上行速率" />
                         </StackPanel>
@@ -313,7 +313,7 @@
                                 Glyph="&#xE77B;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="10.5"
+                                FontSize="12"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="活跃连接" />
                         </StackPanel>
