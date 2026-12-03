@@ -27,11 +27,14 @@ public sealed partial class OverviewPage : Page
     private bool _connectionsPending;
     private string _sceneSignature = string.Empty;
     private bool? _narrow;
+    private int _lastActiveCount = -1;
 
     public OverviewPage()
     {
         InitializeComponent();
         CurveHost.SizeChanged += (_, _) => DrawCurve();
+        DownSparkHost.SizeChanged += (_, _) => RefreshTraffic();
+        UpSparkHost.SizeChanged += (_, _) => RefreshTraffic();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         // 内容不足一屏时让 body 撑满视口，避免 * 行塌成 0；超出则交给外层滚动
         PageScroll.SizeChanged += (_, e) => PageBody.MinHeight = Math.Max(0, e.NewSize.Height);
@@ -178,10 +181,17 @@ public sealed partial class OverviewPage : Page
         var latency = session.LatencyTesting
             ? "…"
             : session.Latency is { } ms ? $"{ms} ms" : running ? "超时" : "—";
-        LatencyValue.Text = latency;
         DiagLatency.Text = latency;
+        var latencyOk = session.Latency is { } latencyMs && latencyMs < 300;
+        DiagLatencyBadge.Background = Resource<Brush>(latencyOk ? "NetchSuccessFill" : "NetchInnerFill");
+        DiagLatency.Foreground = Resource<Brush>(latencyOk ? "SystemFillColorSuccessBrush" : "TextFillColorSecondaryBrush");
 
-        NatValue.Text = session.NatTesting ? "…" : running ? Format.Nat(session.NatResult) : "—";
+        var nat = session.NatTesting ? "…" : running ? Format.Nat(session.NatResult) : "—";
+        NatValue.Text = nat;
+        var natOk = running && session.NatResult is { Length: > 0 } natResult &&
+                    !natResult.Contains("Fail", StringComparison.OrdinalIgnoreCase);
+        NatBadge.Background = Resource<Brush>(natOk ? "NetchSuccessFill" : "NetchInnerFill");
+        NatValue.Foreground = Resource<Brush>(natOk ? "SystemFillColorSuccessBrush" : "TextFillColorSecondaryBrush");
 
         ExitText.Text = running && scene != null && SceneService.FindServer(scene) is { } server
             ? Format.NodeName(server)
@@ -219,12 +229,58 @@ public sealed partial class OverviewPage : Page
     private void RefreshTraffic()
     {
         var session = Session;
-        UpRateText.Text = Format.Rate(session.UploadBytesPerSecond);
-        DownRateText.Text = Format.Rate(session.BytesPerSecond);
+        var (downValue, downUnit) = SplitRate(session.BytesPerSecond);
+        var (upValue, upUnit) = SplitRate(session.UploadBytesPerSecond);
+        DownValueText.Text = downValue;
+        DownUnitText.Text = downUnit;
+        UpValueText.Text = upValue;
+        UpUnitText.Text = upUnit;
+
         TotalText.Text = Format.Bytes(session.TotalBytes);
         TotalFootText.Text = Format.Bytes(session.TotalBytes);
-        var history = session.RateHistory;
-        PeakText.Text = history.Count == 0 ? "—" : Format.Rate((ulong)history.Max());
+
+        var downHistory = session.RateHistory;
+        var upHistory = session.UploadRateHistory;
+        var peak = Math.Max(
+            downHistory.Count == 0 ? 0 : downHistory.Max(),
+            upHistory.Count == 0 ? 0 : upHistory.Max());
+        var peakText = peak <= 0 ? "—" : Format.Rate((ulong)peak);
+        PeakText.Text = peakText;
+        DownPeakText.Text = $"峰值 {peakText}";
+        UpPeakText.Text = $"峰值 {(upHistory.Count == 0 ? "—" : Format.Rate((ulong)upHistory.Max()))}";
+
+        DrawSparks(downHistory.ToArray(), DownSpark, DownSparkHost);
+        DrawSparks(upHistory.ToArray(), UpSpark, UpSparkHost);
+    }
+
+    /// <summary>把速率拆成数值与单位，让 KPI 的大数字保持同一字重层级。</summary>
+    private static (string Value, string Unit) SplitRate(ulong bytesPerSecond)
+    {
+        var rate = Format.Rate(bytesPerSecond);
+        var split = rate.IndexOf('/');
+        return split < 0 ? (rate, string.Empty) : (rate[..split], rate[split..]);
+    }
+
+    private static void DrawSparks(IReadOnlyList<double> series, Polyline line, Canvas host)
+    {
+        var width = host.ActualWidth;
+        var height = host.ActualHeight;
+        if (width < 4 || height < 4 || series.Count < 2)
+        {
+            line.Points = new PointCollection();
+            return;
+        }
+
+        var tail = series.TakeLast(24).ToArray();
+        var peak = Math.Max(tail.Max(), 1024);
+        var points = new PointCollection();
+        for (var i = 0; i < tail.Length; i++)
+        {
+            var x = i * width / (tail.Length - 1);
+            var y = height - Math.Clamp(tail[i] / peak, 0, 1) * (height - 3) - 1;
+            points.Add(new Point(x, y));
+        }
+        line.Points = points;
     }
 
     private void DrawCurve()
@@ -247,7 +303,8 @@ public sealed partial class OverviewPage : Page
         }
 
         var scale = NiceScale(Math.Max(down.Max(), up.Max()));
-        ScaleText.Text = Format.Rate((ulong)scale);
+        ScaleTop.Text = Format.Rate((ulong)scale);
+        ScaleMid.Text = Format.Rate((ulong)(scale / 2));
 
         DownCurve.Points = Project(down, width, baseline, scale);
         UpCurve.Points = Project(up, width, baseline, scale);
@@ -259,7 +316,8 @@ public sealed partial class OverviewPage : Page
         DownCurve.Points = new PointCollection();
         UpCurve.Points = new PointCollection();
         DownArea.Points = new PointCollection();
-        ScaleText.Text = "—";
+        ScaleTop.Text = "—";
+        ScaleMid.Text = "—";
     }
 
     private static PointCollection Project(IReadOnlyList<double> series, double width, double baseline, double scale)
@@ -372,6 +430,8 @@ public sealed partial class OverviewPage : Page
         ProcessText.Text = processes.ToString();
         ConnCountText.Text = count.ToString();
         ActiveFootText.Text = count.ToString();
+        KpiConnValue.Text = count.ToString();
+        KpiProcessText.Text = $"涉及 {processes} 个进程";
     }
 
     private void RefreshConnections()
@@ -552,24 +612,23 @@ public sealed partial class OverviewPage : Page
         foreach (var group in groups)
         {
             var tested = group.Where(s => s.Delay > 0).Select(s => s.Delay).ToArray();
+            var best = tested.Length == 0 ? 0 : tested.Min();
+            var ok = best > 0 && best < 300;
 
-            var grid = new Grid
-            {
-                ColumnSpacing = 10,
-                Height = 35,
-                Padding = new Thickness(15, 0, 15, 0)
-            };
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(46) });
+            var row = new StackPanel { Padding = new Thickness(15, 6, 15, 6), Spacing = 6 };
+
+            var line = new Grid { ColumnSpacing = 10 };
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(52) });
 
             var dot = new Ellipse
             {
                 Width = 5,
                 Height = 5,
                 VerticalAlignment = VerticalAlignment.Center,
-                Fill = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : "AccentFillColorDefaultBrush")
+                Fill = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : ok ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush")
             };
 
             var label = new TextBlock
@@ -591,22 +650,43 @@ public sealed partial class OverviewPage : Page
 
             var latency = new TextBlock
             {
-                Text = tested.Length == 0 ? "未测速" : $"{tested.Min()} ms",
+                Text = tested.Length == 0 ? "未测速" : $"{best} ms",
                 FontSize = 10.5,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
-                Foreground = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : "SystemFillColorSuccessBrush")
+                Foreground = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : ok ? "SystemFillColorSuccessBrush" : "SystemFillColorCautionBrush")
             };
 
             Grid.SetColumn(label, 1);
             Grid.SetColumn(count, 2);
             Grid.SetColumn(latency, 3);
+            line.Children.Add(dot);
+            line.Children.Add(label);
+            line.Children.Add(count);
+            line.Children.Add(latency);
 
-            grid.Children.Add(dot);
-            grid.Children.Add(label);
-            grid.Children.Add(count);
-            grid.Children.Add(latency);
-            GroupHost.Children.Add(grid);
+            var track = new Border
+            {
+                Height = 3,
+                Background = Resource<Brush>("NetchInnerFill"),
+                CornerRadius = new CornerRadius(2)
+            };
+            // 延迟越低条越长，未测速留 8% 作为占位提示。
+            var fillRatio = tested.Length == 0 ? 0.08 : Math.Clamp(1.0 - best / 600.0, 0.12, 1.0);
+            var fill = new Border
+            {
+                Width = 0,
+                Height = 3,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Background = Resource<Brush>(ok ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush"),
+                CornerRadius = new CornerRadius(2)
+            };
+            track.Loaded += (_, _) => fill.Width = Math.Max(4, track.ActualWidth * fillRatio);
+            track.Child = fill;
+
+            row.Children.Add(line);
+            row.Children.Add(track);
+            GroupHost.Children.Add(row);
         }
     }
 

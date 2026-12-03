@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Window
     x:Class="Netch.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -299,6 +299,32 @@
                             Text="系统" />
 
                         <RadioButton
+                            x:Name="NavSettings"
+                            AutomationProperties.Name="{h:Tr Text=Settings}"
+                            Checked="NavItem_Checked"
+                            Click="NavItem_Click"
+                            GroupName="NetchNav"
+                            Style="{StaticResource NetchNavItem}"
+                            Tag="Settings">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="20" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="18"
+                                    Glyph="&#xE713;" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="14,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="{h:Tr Text=Settings}" />
+                            </Grid>
+                        </RadioButton>
+                        <RadioButton
                             x:Name="NavAbout"
                             AutomationProperties.Name="关于"
                             Checked="NavItem_Checked"
@@ -325,32 +351,6 @@
                             </Grid>
                         </RadioButton>
 
-                        <RadioButton
-                            x:Name="NavSettings"
-                            AutomationProperties.Name="{h:Tr Text=Settings}"
-                            Checked="NavItem_Checked"
-                            Click="NavItem_Click"
-                            GroupName="NetchNav"
-                            Style="{StaticResource NetchNavItem}"
-                            Tag="Settings">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="20" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    FontSize="18"
-                                    Glyph="&#xE713;" />
-                                <TextBlock
-                                    Grid.Column="1"
-                                    Margin="14,0,0,0"
-                                    VerticalAlignment="Center"
-                                    FontSize="13"
-                                    Text="{h:Tr Text=Settings}" />
-                            </Grid>
-                        </RadioButton>
                     </StackPanel>
                 </ScrollViewer>
 
