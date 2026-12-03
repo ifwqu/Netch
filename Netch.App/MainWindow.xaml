@@ -62,10 +62,11 @@
                     <StackPanel Padding="12,0,12,0">
 
                         <TextBlock
-                            Margin="15,16,0,7"
-                            FontSize="12"
+                            Margin="15,17,0,7"
+                            FontSize="11"
+                            FontWeight="SemiBold"
                             Foreground="{ThemeResource NetchNavGroupForeground}"
-                            Text="加速" />
+                            Text="控制台" />
 
                         <RadioButton
                             x:Name="NavOverview"
@@ -93,6 +94,13 @@
                                     Text="{h:Tr Text=Overview}" />
                             </Grid>
                         </RadioButton>
+
+                        <TextBlock
+                            Margin="15,17,0,7"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource NetchNavGroupForeground}"
+                            Text="配置" />
 
                         <RadioButton
                             x:Name="NavScenes"
@@ -175,6 +183,13 @@
                             </Grid>
                         </RadioButton>
 
+                        <TextBlock
+                            Margin="15,17,0,7"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource NetchNavGroupForeground}"
+                            Text="监控" />
+
                         <RadioButton
                             x:Name="NavConnections"
                             AutomationProperties.Name="{h:Tr Text=Connections}"
@@ -201,17 +216,6 @@
                                     Text="{h:Tr Text=Connections}" />
                             </Grid>
                         </RadioButton>
-
-                        <Border
-                            Height="1"
-                            Margin="15,13,15,0"
-                            Background="{ThemeResource NetchSidebarStroke}" />
-
-                        <TextBlock
-                            Margin="15,16,0,7"
-                            FontSize="12"
-                            Foreground="{ThemeResource NetchNavGroupForeground}"
-                            Text="资源" />
 
                         <RadioButton
                             x:Name="NavDownloads"
@@ -287,7 +291,12 @@
                             </Grid>
                         </RadioButton>
 
-                        <Border Height="26" />
+                        <TextBlock
+                            Margin="15,17,0,7"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource NetchNavGroupForeground}"
+                            Text="系统" />
 
                         <RadioButton
                             x:Name="NavAbout"
