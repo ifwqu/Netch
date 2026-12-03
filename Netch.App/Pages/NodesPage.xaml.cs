@@ -1069,7 +1069,7 @@ public sealed partial class NodesPage : Page
         }
         UpdateDelayTestButtons();
         UpdateBatchBar();
-        UpdateNodeEmptyState(nodes.Length);
+        UpdateNodeEmptyState(nodes.Count());
     }
 
     /// <summary>
