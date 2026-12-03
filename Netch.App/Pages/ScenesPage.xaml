@@ -377,11 +377,12 @@
                 SelectionMode="None">
                 <ItemsView.Layout>
                     <UniformGridLayout
+                        x:Name="SceneWallLayout"
                         ItemsStretch="Fill"
                         MaximumRowsOrColumns="3"
                         MinColumnSpacing="12"
-                        MinItemHeight="137"
-                        MinItemWidth="210"
+                        MinItemHeight="160"
+                        MinItemWidth="240"
                         MinRowSpacing="12" />
                 </ItemsView.Layout>
             </ItemsView>

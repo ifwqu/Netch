@@ -31,6 +31,18 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
 
     public ObservableCollection<SceneCard> Cards { get; } = new();
 
+    /// <summary>
+    ///     Uniform grid stretches every item to the column width. With a fixed three-column cap a single
+    ///     scene would occupy a third of the wall and leave two empty columns, so the cap tracks the
+    ///     actual card count: one scene fills the row, two split it, three or more wrap normally.
+    /// </summary>
+    public int WallColumns => Cards.Count switch
+    {
+        <= 1 => 1,
+        2 => 2,
+        _ => 3
+    };
+
     public bool HasScenes => SceneService.Scenes.Count > 0;
 
     public bool IsEmpty => !HasScenes;
@@ -95,8 +107,11 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
         foreach (var scene in scenes)
             Cards.Add(new SceneCard(scene));
 
+        SceneWallLayout.MaximumRowsOrColumns = WallColumns;
+
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasScenes)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEmpty)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WallColumns)));
     }
 
     private void RefreshSubscriptionCards() => DispatcherQueue.TryEnqueue(() =>
