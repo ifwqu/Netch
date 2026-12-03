@@ -155,13 +155,15 @@ public sealed partial class OverviewPage : Page
         StatusText.Foreground = Resource<Brush>(running ? "AccentTextFillColorPrimaryBrush" : "TextFillColorTertiaryBrush");
         StatusPill.Background = Resource<Brush>("NetchSurface");
 
-        HeadlineText.Text = running && scene != null
-            ? scene.Name
+        // 场景名是「进程名 / 模式 / 节点」拼出来的长串，不适合做 28px 大标题。
+        // 状态词做主标题，场景名交给副行（那里本就是描述场景的位置）。
+        HeadlineText.Text = running
+            ? "网络已加速"
             : session.IsBusy ? session.Progress ?? "正在切换…" : "未连接";
 
         SublineText.Text = (running, scene) switch
         {
-            (true, not null) => DescribeScene(scene),
+            (true, not null) => Shorten(scene.Name, 42),
             (false, _) when SceneService.Scenes.Count == 0 => "还没有场景，去「场景」页新建一个",
             _ => "点选下方场景即可开始加速"
         };
@@ -196,6 +198,16 @@ public sealed partial class OverviewPage : Page
         }
     }
 
+    /// <summary>长进程场景名单行展示时从中段折叠，保留开头与结尾的可识别部分。</summary>
+    private static string Shorten(string value, int max)
+    {
+        if (string.IsNullOrEmpty(value) || value.Length <= max)
+            return value;
+        var head = max / 2;
+        var tail = max - head - 1;
+        return string.Concat(value.AsSpan(0, head), "…", value.AsSpan(value.Length - tail));
+    }
+
     private static string DescribeScene(Scene scene)
     {
         var modes = SceneService.FindModes(scene);
@@ -217,14 +229,16 @@ public sealed partial class OverviewPage : Page
 
     private void DrawCurve()
     {
+        // Canvas 自身不参与布局测量，ActualHeight 常为 0；用其父容器（固定 104 的 Grid）的高度。
         var width = CurveHost.ActualWidth;
-        var height = CurveHost.ActualHeight;
-        if (width < 4 || height < 4)
+        var height = PlotArea.ActualHeight;
+        if (width < 4 || height < 60)
             return;
 
         var down = Session.RateHistory.ToArray();
         var up = Session.UploadRateHistory.ToArray();
-        var baseline = height - 1;
+        var plotHeight = height - 26; // 底部给图例留白
+        var baseline = plotHeight - 1;
 
         if (down.Length < 2)
         {

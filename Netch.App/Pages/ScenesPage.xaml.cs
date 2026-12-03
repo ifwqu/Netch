@@ -149,7 +149,11 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
     public string PowerLabel(State state) => i18N.Translate(state == State.Started ? "Stop" : "Start");
 
     public string Headline(State state, Scene? scene) =>
-        state is State.Waiting or State.Stopped || scene == null ? i18N.Translate("Not connected") : scene.Name;
+        state is State.Started && scene != null
+            ? i18N.Translate("Connected")
+            : state is State.Waiting or State.Stopped || scene == null
+                ? i18N.Translate("Not connected")
+                : i18N.Translate("Connecting…");
 
     public string Subline(State state, Scene? scene, TimeSpan elapsed, string? progress)
     {

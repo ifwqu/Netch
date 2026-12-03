@@ -171,7 +171,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Grid>
+                <Grid x:Name="PlotArea">
                     <Border
                         Height="1"
                         VerticalAlignment="Center"
