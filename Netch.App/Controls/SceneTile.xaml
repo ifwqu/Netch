@@ -40,13 +40,13 @@
                 </Grid.ColumnDefinitions>
                 <FontIcon
                     x:Name="TileIcon"
-                    FontSize="13"
+                    FontSize="14"
                     VerticalAlignment="Center"
                     Visibility="Collapsed" />
                 <TextBlock
                     x:Name="Title"
                     Grid.Column="1"
-                    FontSize="13"
+                    FontSize="14"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     TextWrapping="NoWrap"
                     TextTrimming="CharacterEllipsis" />
@@ -54,7 +54,7 @@
             <TextBlock
                 x:Name="Detail"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                FontSize="12"
+                FontSize="12.5"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 TextWrapping="NoWrap"
                 TextTrimming="CharacterEllipsis" />

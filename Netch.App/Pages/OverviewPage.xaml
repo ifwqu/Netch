@@ -10,10 +10,10 @@
         <StackPanel x:Name="Probes" Visibility="Collapsed">
             <Border x:Name="MutedProbe" Background="{ThemeResource TextFillColorTertiaryBrush}" />
             <Border x:Name="SecondaryProbe" Background="{ThemeResource TextFillColorSecondaryBrush}" />
-            <Border x:Name="SuccessProbe" Background="{ThemeResource SystemFillColorSuccessBrush}" />
+            <Border x:Name="SuccessProbe" Background="{ThemeResource NetchSuccess}" />
             <Border x:Name="PillIdleProbe" Background="{ThemeResource NetchInnerFill}" />
             <Border x:Name="PillActiveProbe" Background="{ThemeResource NetchSuccessFill}" />
-            <Border x:Name="CautionProbe" Background="{ThemeResource SystemFillColorCautionBrush}" />
+            <Border x:Name="CautionProbe" Background="{ThemeResource NetchWarning}" />
         </StackPanel>
 
         <ScrollViewer
@@ -60,7 +60,7 @@
                                     x:Name="StatusText"
                                     VerticalAlignment="Center"
                                     CharacterSpacing="110"
-                                    FontSize="10.5"
+                                    FontSize="11.5"
                                     FontWeight="SemiBold"
                                     Text="未连接" />
                             </StackPanel>
@@ -108,7 +108,7 @@
                             <TextBlock
                                 x:Name="SceneHint"
                                 VerticalAlignment="Center"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="还没有场景" />
                         </StackPanel>
@@ -164,7 +164,7 @@
                     Height="92"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
-                    BorderThickness="1"
+                    BorderThickness="{StaticResource NetchCardStrokeThickness}"
                     CornerRadius="10">
                     <Grid Padding="15,12">
                         <Grid.RowDefinitions>
@@ -174,12 +174,12 @@
                         </Grid.RowDefinitions>
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                 Glyph="&#xE896;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="下行速率" />
                         </StackPanel>
@@ -191,13 +191,13 @@
                             <TextBlock
                                 x:Name="DownValueText"
                                 CharacterSpacing="-20"
-                                FontSize="23"
+                                FontSize="28"
                                 FontWeight="SemiBold"
                                 Text="0" />
                             <TextBlock
                                 x:Name="DownUnitText"
                                 Margin="0,7,0,0"
-                                FontSize="11"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="B/s" />
                         </StackPanel>
@@ -205,7 +205,7 @@
                             x:Name="DownPeakText"
                             Grid.Row="2"
                             VerticalAlignment="Bottom"
-                            FontSize="10"
+                            FontSize="11.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="峰值 —" />
                         <Canvas
@@ -231,7 +231,7 @@
                     Height="92"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
-                    BorderThickness="1"
+                    BorderThickness="{StaticResource NetchCardStrokeThickness}"
                     CornerRadius="10">
                     <Grid Padding="15,12">
                         <Grid.RowDefinitions>
@@ -241,12 +241,12 @@
                         </Grid.RowDefinitions>
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon
-                                FontSize="12"
-                                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                FontSize="12.5"
+                                Foreground="{ThemeResource NetchSuccess}"
                                 Glyph="&#xE898;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="上行速率" />
                         </StackPanel>
@@ -258,13 +258,13 @@
                             <TextBlock
                                 x:Name="UpValueText"
                                 CharacterSpacing="-20"
-                                FontSize="23"
+                                FontSize="28"
                                 FontWeight="SemiBold"
                                 Text="0" />
                             <TextBlock
                                 x:Name="UpUnitText"
                                 Margin="0,7,0,0"
-                                FontSize="11"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="B/s" />
                         </StackPanel>
@@ -272,7 +272,7 @@
                             x:Name="UpPeakText"
                             Grid.Row="2"
                             VerticalAlignment="Bottom"
-                            FontSize="10"
+                            FontSize="11.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="峰值 —" />
                         <Canvas
@@ -285,7 +285,7 @@
                             Height="38">
                             <Polyline
                                 x:Name="UpSpark"
-                                Stroke="{ThemeResource SystemFillColorSuccessBrush}"
+                                Stroke="{ThemeResource NetchSuccess}"
                                 StrokeLineJoin="Round"
                                 StrokeThickness="1.6" />
                         </Canvas>
@@ -298,7 +298,7 @@
                     Height="92"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
-                    BorderThickness="1"
+                    BorderThickness="{StaticResource NetchCardStrokeThickness}"
                     CornerRadius="10">
                     <Grid Padding="15,12">
                         <Grid.RowDefinitions>
@@ -308,12 +308,12 @@
                         </Grid.RowDefinitions>
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                 Glyph="&#xE77B;" />
                             <TextBlock
                                 CharacterSpacing="50"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="活跃连接" />
                         </StackPanel>
@@ -322,14 +322,14 @@
                             Grid.Row="1"
                             Margin="0,3,0,0"
                             CharacterSpacing="-20"
-                            FontSize="23"
+                            FontSize="28"
                             FontWeight="SemiBold"
                             Text="0" />
                         <TextBlock
                             x:Name="KpiProcessText"
                             Grid.Row="2"
                             VerticalAlignment="Bottom"
-                            FontSize="10"
+                            FontSize="11.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="涉及 0 个进程" />
                     </Grid>
@@ -372,7 +372,7 @@
                         Width="30"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Top"
-                        FontSize="9.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="—"
                         TextAlignment="Right" />
@@ -381,7 +381,7 @@
                         Width="30"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
-                        FontSize="9.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="—"
                         TextAlignment="Right" />
@@ -389,7 +389,7 @@
                         Width="30"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Bottom"
-                        FontSize="9.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="0"
                         TextAlignment="Right" />
@@ -401,7 +401,7 @@
                         <Polyline
                             x:Name="UpCurve"
                             Opacity="0.55"
-                            Stroke="{ThemeResource SystemFillColorSuccessBrush}"
+                            Stroke="{ThemeResource NetchSuccess}"
                             StrokeLineJoin="Round"
                             StrokeThickness="1.4" />
                         <Polyline
@@ -440,7 +440,7 @@
                         Text="等待流量数据" />
                     <TextBlock
                         HorizontalAlignment="Center"
-                        FontSize="11"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="启动场景后，这里会实时绘制上下行速率" />
                 </StackPanel>
@@ -451,7 +451,7 @@
                     Margin="0,8,0,0">
                     <TextBlock
                         HorizontalAlignment="Left"
-                        FontSize="10.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="60 秒前" />
                     <StackPanel
@@ -467,7 +467,7 @@
                                 Background="{ThemeResource AccentFillColorDefaultBrush}"
                                 CornerRadius="1" />
                             <TextBlock
-                                FontSize="10.5"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="下行" />
                         </StackPanel>
@@ -476,17 +476,17 @@
                                 Width="12"
                                 Height="2"
                                 VerticalAlignment="Center"
-                                Background="{ThemeResource SystemFillColorSuccessBrush}"
+                                Background="{ThemeResource NetchSuccess}"
                                 CornerRadius="1" />
                             <TextBlock
-                                FontSize="10.5"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="上行" />
                         </StackPanel>
                     </StackPanel>
                     <TextBlock
                         HorizontalAlignment="Right"
-                        FontSize="10.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}">
                         <Run Text="累计 " /><Run x:Name="TotalText" Text="0 B" /><Run Text=" · 峰值 " /><Run x:Name="PeakText" Text="0 B/s" />
                     </TextBlock>
@@ -514,7 +514,7 @@
                     MinHeight="268"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
-                    BorderThickness="1"
+                    BorderThickness="{StaticResource NetchCardStrokeThickness}"
                     CornerRadius="10">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -530,7 +530,7 @@
                                 Orientation="Horizontal"
                                 Spacing="9">
                                 <TextBlock
-                                    FontSize="15"
+                                    FontSize="16"
                                     FontWeight="SemiBold"
                                     Text="实时连接" />
                                 <Border
@@ -539,7 +539,7 @@
                                     CornerRadius="4">
                                     <TextBlock
                                         x:Name="ActiveText"
-                                        FontSize="10"
+                                        FontSize="11.5"
                                         FontWeight="SemiBold"
                                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                         Text="0" />
@@ -549,7 +549,7 @@
                                 Margin="0,0,2,0"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Center"
-                                FontSize="10.5"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="按速率排序" />
                         </Grid>
@@ -571,21 +571,21 @@
                                 <TextBlock
                                     VerticalAlignment="Center"
                                     CharacterSpacing="55"
-                                    FontSize="10"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="进程" />
                                 <TextBlock
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     CharacterSpacing="55"
-                                    FontSize="10"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="目标" />
                                 <TextBlock
                                     Grid.Column="2"
                                     VerticalAlignment="Center"
                                     CharacterSpacing="55"
-                                    FontSize="10"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="协议" />
                                 <TextBlock
@@ -593,7 +593,7 @@
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     CharacterSpacing="55"
-                                    FontSize="10"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="上传" />
                                 <TextBlock
@@ -601,7 +601,7 @@
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     CharacterSpacing="55"
-                                    FontSize="10"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="下载" />
                             </Grid>
@@ -629,7 +629,7 @@
                                 </Border>
                                 <TextBlock
                                     HorizontalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Text="暂无活跃连接" />
@@ -649,7 +649,7 @@
                             BorderThickness="0,1,0,0">
                             <TextBlock
                                 VerticalAlignment="Center"
-                                FontSize="10"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}">
                                 <Run Text="共 " /><Run x:Name="ConnCountText" Text="0" /><Run Text=" 条 · " /><Run x:Name="ProcessText" Text="0" /><Run Text=" 个进程" />
                             </TextBlock>
@@ -659,7 +659,7 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Click="AllConnections_Click"
-                                FontSize="10.5"
+                                FontSize="11.5"
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                 Padding="6,2">
                                 <TextBlock Text="查看全部" />
@@ -682,13 +682,13 @@
                     <Border
                         Background="{ThemeResource NetchSurface}"
                         BorderBrush="{ThemeResource NetchStroke}"
-                        BorderThickness="1"
+                        BorderThickness="{StaticResource NetchCardStrokeThickness}"
                         CornerRadius="10">
                         <StackPanel>
                             <Grid Height="45" Padding="15,0">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="15"
+                                    FontSize="16"
                                     FontWeight="SemiBold"
                                     Text="诊断" />
                             </Grid>
@@ -696,7 +696,7 @@
                                 <Grid Padding="15,0" Height="34">
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="11"
+                                        FontSize="11.5"
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="节点延迟" />
                                     <Border
@@ -708,7 +708,7 @@
                                         CornerRadius="4">
                                         <TextBlock
                                             x:Name="DiagLatency"
-                                            FontSize="10.5"
+                                            FontSize="11.5"
                                             FontWeight="SemiBold"
                                             Text="—" />
                                     </Border>
@@ -716,7 +716,7 @@
                                 <Grid Padding="15,0" Height="34">
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="11"
+                                        FontSize="11.5"
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="NAT 类型" />
                                     <Border
@@ -728,7 +728,7 @@
                                         CornerRadius="4">
                                         <TextBlock
                                             x:Name="NatValue"
-                                            FontSize="10.5"
+                                            FontSize="11.5"
                                             FontWeight="SemiBold"
                                             Text="—" />
                                     </Border>
@@ -736,7 +736,7 @@
                                 <Grid Padding="15,0" Height="34">
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="11"
+                                        FontSize="11.5"
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="本地端口" />
                                     <TextBlock
@@ -750,7 +750,7 @@
                                 <Grid Padding="15,0" Height="34">
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="11"
+                                        FontSize="11.5"
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="出口节点" />
                                     <TextBlock
@@ -772,7 +772,7 @@
                         Grid.Row="1"
                         Background="{ThemeResource NetchSurface}"
                         BorderBrush="{ThemeResource NetchStroke}"
-                        BorderThickness="1"
+                        BorderThickness="{StaticResource NetchCardStrokeThickness}"
                         CornerRadius="10">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -782,14 +782,14 @@
                             <Grid Padding="15,0">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="15"
+                                    FontSize="16"
                                     FontWeight="SemiBold"
                                     Text="节点组" />
                                 <TextBlock
                                     x:Name="NodeTotalText"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
-                                    FontSize="10.5"
+                                    FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                     Text="0 组" />
                             </Grid>
@@ -816,8 +816,8 @@
                 <TextBlock
                     x:Name="ErrorText"
                     VerticalAlignment="Center"
-                    FontSize="10.5"
-                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                    FontSize="11.5"
+                    Foreground="{ThemeResource NetchWarning}"
                     Text=""
                     TextTrimming="CharacterEllipsis"
                     Visibility="Collapsed" />
@@ -826,12 +826,12 @@
                     Orientation="Horizontal"
                     Spacing="18">
                     <TextBlock
-                        FontSize="10.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}">
                         <Run Text="加速 " /><Run x:Name="ActiveFootText" Text="0" />
                     </TextBlock>
                     <TextBlock
-                        FontSize="10.5"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}">
                         <Run Text="累计 " /><Run x:Name="TotalFootText" Text="0 B" />
                     </TextBlock>

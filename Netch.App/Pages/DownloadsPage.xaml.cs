@@ -403,7 +403,7 @@ public sealed partial class DownloadsPage : Page
         {
             var releaseNotes = new HyperlinkButton
             {
-                Content = T("Release notes", "更新日志"), Padding = new Thickness(0), FontSize = 13,
+                Content = T("Release notes", "更新日志"), Padding = new Thickness(0), FontSize = 14,
                 Height = 19, MinHeight = 0
             };
             releaseNotes.Click += (_, _) => Utils.Utils.Open(release.html_url);

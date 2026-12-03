@@ -44,12 +44,12 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock
-                            FontSize="13"
+                            FontSize="14"
                             FontWeight="SemiBold"
                             Text="Netch" />
                         <TextBlock
                             x:Name="BrandVersion"
-                            FontSize="10.5"
+                            FontSize="11.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="" />
                     </StackPanel>
@@ -63,7 +63,7 @@
 
                         <TextBlock
                             Margin="15,17,0,7"
-                            FontSize="11"
+                            FontSize="11.5"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource NetchNavGroupForeground}"
                             Text="控制台" />
@@ -84,20 +84,20 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE80F;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Overview}" />
                             </Grid>
                         </RadioButton>
 
                         <TextBlock
                             Margin="15,17,0,7"
-                            FontSize="11"
+                            FontSize="11.5"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource NetchNavGroupForeground}"
                             Text="配置" />
@@ -118,13 +118,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE71D;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Scenes}" />
                             </Grid>
                         </RadioButton>
@@ -145,13 +145,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE968;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Nodes}" />
                             </Grid>
                         </RadioButton>
@@ -172,20 +172,20 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE81E;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Modes}" />
                             </Grid>
                         </RadioButton>
 
                         <TextBlock
                             Margin="15,17,0,7"
-                            FontSize="11"
+                            FontSize="11.5"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource NetchNavGroupForeground}"
                             Text="监控" />
@@ -206,13 +206,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE839;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Connections}" />
                             </Grid>
                         </RadioButton>
@@ -234,13 +234,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE896;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Downloads}" />
                                 <Border
                                     x:Name="DownloadBadgeHost"
@@ -256,7 +256,7 @@
                                         x:Name="DownloadBadgeText"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        FontSize="10"
+                                        FontSize="11.5"
                                         FontWeight="SemiBold"
                                         Tag="keep"
                                         Text="0" />
@@ -280,20 +280,20 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE8FD;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Logs}" />
                             </Grid>
                         </RadioButton>
 
                         <TextBlock
                             Margin="15,17,0,7"
-                            FontSize="11"
+                            FontSize="11.5"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource NetchNavGroupForeground}"
                             Text="系统" />
@@ -314,13 +314,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE713;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="{h:Tr Text=Settings}" />
                             </Grid>
                         </RadioButton>
@@ -340,13 +340,13 @@
                                 <FontIcon
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontSize="18"
+                                    FontSize="20"
                                     Glyph="&#xE946;" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Margin="14,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="14"
                                     Text="关于" />
                             </Grid>
                         </RadioButton>
@@ -382,7 +382,7 @@
                         <TextBlock
                             x:Name="KernelDetail"
                             Margin="0,1,0,0"
-                            FontSize="9.5"
+                            FontSize="11.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                             Text="—" />
                     </StackPanel>

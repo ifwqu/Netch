@@ -13,7 +13,7 @@
 
     <ContentDialog.Resources>
         <Style x:Key="SceneFieldLabel" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="Height" Value="17" />
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
         </Style>
@@ -40,7 +40,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock
-                        FontSize="12"
+                        FontSize="12.5"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Text="{Binding Name}"
@@ -48,7 +48,7 @@
                     <TextBlock
                         Grid.Column="1"
                         HorizontalAlignment="Right"
-                        FontSize="12"
+                        FontSize="12.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="{Binding CountText}" />
                 </Grid>
@@ -73,7 +73,7 @@
                 Width="47" Height="40" Padding="0"
                 VerticalAlignment="Bottom"
                 AutomationProperties.Name="{h:Tr Text=Icon}">
-                <FontIcon FontSize="18" Glyph="{x:Bind ViewModel.IconGlyph, Mode=OneWay}" />
+                <FontIcon FontSize="20" Glyph="{x:Bind ViewModel.IconGlyph, Mode=OneWay}" />
                 <Button.Flyout>
                     <Flyout x:Name="IconFlyout" Opening="Flyout_Opening">
                         <GridView
@@ -86,7 +86,7 @@
                                 <DataTemplate x:DataType="vm:SceneIconOption">
                                     <FontIcon
                                         AutomationProperties.Name="{x:Bind Label}"
-                                        FontSize="18"
+                                        FontSize="20"
                                         Glyph="{x:Bind Glyph}"
                                         ToolTipService.ToolTip="{x:Bind Label}" />
                                 </DataTemplate>
@@ -123,7 +123,7 @@
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
-                        FontSize="12"
+                        FontSize="12.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Text="{x:Bind ViewModel.ModeSummarySuffix, Mode=OneWay}"
                         TextTrimming="CharacterEllipsis"
@@ -142,7 +142,7 @@
                     AutomationProperties.Name="{x:Bind ViewModel.ModeButtonAutomationName, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="5">
                         <FontIcon
-                            FontSize="11"
+                            FontSize="11.5"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                             Glyph="&#xE710;" />
                         <TextBlock
@@ -213,7 +213,7 @@
                                                         <FontIcon
                                                             HorizontalAlignment="Center"
                                                             VerticalAlignment="Center"
-                                                            FontSize="10"
+                                                            FontSize="11.5"
                                                             Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
                                                             Glyph="&#xE73E;" />
                                                     </Border>
@@ -226,7 +226,7 @@
                                                 <TextBlock
                                                     Grid.Column="2"
                                                     VerticalAlignment="Center"
-                                                    FontSize="11"
+                                                    FontSize="11.5"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                     Text="{x:Bind ConflictHint, Mode=OneWay}"
                                                     Visibility="{x:Bind HasConflictHint, Mode=OneWay}" />
@@ -298,7 +298,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="12"
+                                        FontSize="12.5"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                         Text="{x:Bind ViewModel.SelectedModesCountText, Mode=OneWay}" />
                                     <Button
@@ -355,7 +355,7 @@
                             <FontIcon
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Glyph="&#xE70D;" />
                         </Grid>
@@ -390,7 +390,7 @@
                                             <TextBlock
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
-                                                FontSize="13"
+                                                FontSize="14"
                                                 Text="{x:Bind Name}"
                                                 TextTrimming="CharacterEllipsis"
                                                 ToolTipService.ToolTip="{x:Bind FullTooltip}" />
@@ -401,7 +401,7 @@
                                                     CornerRadius="4"
                                                     Visibility="{x:Bind IsProcess}">
                                                     <TextBlock
-                                                        FontSize="11"
+                                                        FontSize="11.5"
                                                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                                         Text="{x:Bind TypeName}" />
                                                 </Border>
@@ -411,7 +411,7 @@
                                                     CornerRadius="4"
                                                     Visibility="{x:Bind IsWebProxy}">
                                                     <TextBlock
-                                                        FontSize="11"
+                                                        FontSize="11.5"
                                                         Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                         Text="{x:Bind TypeName}" />
                                                 </Border>
@@ -421,7 +421,7 @@
                                                     CornerRadius="4"
                                                     Visibility="{x:Bind IsTun}">
                                                     <TextBlock
-                                                        FontSize="11"
+                                                        FontSize="11.5"
                                                         Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                                         Text="{x:Bind TypeName}" />
                                                 </Border>
@@ -431,7 +431,7 @@
                                                     CornerRadius="4"
                                                     Visibility="{x:Bind IsShare}">
                                                     <TextBlock
-                                                        FontSize="11"
+                                                        FontSize="11.5"
                                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                         Text="{x:Bind TypeName}" />
                                                 </Border>
@@ -449,7 +449,7 @@
                                                     Style="{StaticResource NetchInlineButton}"
                                                     Tag="{x:Bind}"
                                                     ToolTipService.ToolTip="{h:Tr Text='Open mode settings'}">
-                                                    <FontIcon FontSize="12" Glyph="&#xE70F;" />
+                                                    <FontIcon FontSize="12.5" Glyph="&#xE70F;" />
                                                 </Button>
                                                 <Button
                                                     Width="26"
@@ -459,7 +459,7 @@
                                                     Style="{StaticResource NetchInlineButton}"
                                                     Tag="{x:Bind}"
                                                     ToolTipService.ToolTip="{h:Tr Text='Remove mode'}">
-                                                    <FontIcon FontSize="12" Glyph="&#xE711;" />
+                                                    <FontIcon FontSize="12.5" Glyph="&#xE711;" />
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
@@ -483,12 +483,12 @@
                             <FontIcon
                                 Margin="0,2,0,0"
                                 VerticalAlignment="Top"
-                                FontSize="13"
+                                FontSize="14"
                                 Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                 Glyph="&#xE7BA;" />
                             <TextBlock
                                 Grid.Column="1"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                 Text="{x:Bind ViewModel.CompositionWarning, Mode=OneWay}"
                                 TextWrapping="Wrap" />
@@ -554,19 +554,19 @@
                         <Grid Grid.Column="3" VerticalAlignment="Center">
                             <TextBlock
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                 Text="{x:Bind ViewModel.SelectedNodeDelayText, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.SelectedNodeFastDelay, Mode=OneWay}" />
                             <TextBlock
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                 Text="{x:Bind ViewModel.SelectedNodeDelayText, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.SelectedNodeSlowDelay, Mode=OneWay}" />
                             <TextBlock
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="12.5"
                                 Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                 Text="{x:Bind ViewModel.SelectedNodeDelayText, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.SelectedNodeTimeout, Mode=OneWay}" />
@@ -575,7 +575,7 @@
                     <FontIcon
                         Grid.Column="1"
                         VerticalAlignment="Center"
-                        FontSize="12"
+                        FontSize="12.5"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Glyph="&#xE70D;" />
                 </Grid>
@@ -638,19 +638,19 @@
                                             <Grid Grid.Column="2" VerticalAlignment="Center">
                                                 <TextBlock
                                                     FontFamily="Consolas"
-                                                    FontSize="12"
+                                                    FontSize="12.5"
                                                     Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                     Text="{x:Bind DelayText}"
                                                     Visibility="{x:Bind FastDelay}" />
                                                 <TextBlock
                                                     FontFamily="Consolas"
-                                                    FontSize="12"
+                                                    FontSize="12.5"
                                                     Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                                     Text="{x:Bind DelayText}"
                                                     Visibility="{x:Bind SlowDelay}" />
                                                 <TextBlock
                                                     FontFamily="Consolas"
-                                                    FontSize="12"
+                                                    FontSize="12.5"
                                                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                                     Text="{x:Bind DelayText}"
                                                     Visibility="{x:Bind Timeout}" />

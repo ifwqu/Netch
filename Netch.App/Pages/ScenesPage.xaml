@@ -10,7 +10,7 @@
 
     <Page.Resources>
         <Style x:Key="StatValueStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontSize" Value="16" />
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
         <Style x:Key="StatLabelStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
@@ -64,7 +64,7 @@
                     Padding="16,14"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
-                    BorderThickness="1"
+                    BorderThickness="{StaticResource NetchCardStrokeThickness}"
                     CornerRadius="10"
                     RowSpacing="5">
                     <Grid.RowDefinitions>
@@ -82,13 +82,13 @@
                         <FontIcon
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            FontSize="15"
+                            FontSize="16"
                             Glyph="{x:Bind IconGlyph, Mode=OneWay}" />
                     </Border>
                     <FontIcon
                         HorizontalAlignment="Right"
                         VerticalAlignment="Top"
-                        FontSize="12"
+                        FontSize="12.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                         Glyph="&#xE718;"
                         Visibility="{x:Bind IsPinned, Mode=OneWay}" />
@@ -126,7 +126,7 @@
                                             CornerRadius="4"
                                             Visibility="{x:Bind IsProcess}">
                                             <TextBlock
-                                                FontSize="11"
+                                                FontSize="11.5"
                                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                                 Text="{x:Bind Label}"
                                                 TextWrapping="NoWrap" />
@@ -137,8 +137,8 @@
                                             CornerRadius="4"
                                             Visibility="{x:Bind IsWebProxy}">
                                             <TextBlock
-                                                FontSize="11"
-                                                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                FontSize="11.5"
+                                                Foreground="{ThemeResource NetchSuccess}"
                                                 Text="{x:Bind Label}"
                                                 TextWrapping="NoWrap" />
                                         </Border>
@@ -148,8 +148,8 @@
                                             CornerRadius="4"
                                             Visibility="{x:Bind IsTun}">
                                             <TextBlock
-                                                FontSize="11"
-                                                Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                FontSize="11.5"
+                                                Foreground="{ThemeResource NetchWarning}"
                                                 Text="{x:Bind Label}"
                                                 TextWrapping="NoWrap" />
                                         </Border>
@@ -159,7 +159,7 @@
                                             CornerRadius="4"
                                             Visibility="{x:Bind IsShare}">
                                             <TextBlock
-                                                FontSize="11"
+                                                FontSize="11.5"
                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                 Text="{x:Bind Label}"
                                                 TextWrapping="NoWrap" />
@@ -192,12 +192,12 @@
                             Text="{x:Bind Status, Mode=OneWay}"
                             Visibility="{x:Bind IsNormal, Mode=OneWay}" />
                         <TextBlock
-                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                            Foreground="{ThemeResource NetchSuccess}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind Status, Mode=OneWay}"
                             Visibility="{x:Bind IsActive, Mode=OneWay}" />
                         <TextBlock
-                            Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                            Foreground="{ThemeResource NetchWarning}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind Status, Mode=OneWay}"
                             Visibility="{x:Bind IsUnavailable, Mode=OneWay}" />
@@ -253,7 +253,7 @@
                 Padding="18,16"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
-                BorderThickness="1"
+                BorderThickness="{StaticResource NetchCardStrokeThickness}"
                 ColumnSpacing="18"
                 CornerRadius="12">
                 <Grid.ColumnDefinitions>
@@ -272,7 +272,7 @@
                     IsEnabled="{x:Bind CanUsePower(Session.IsBusy, HasScenes), Mode=OneWay}"
                     Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
                     ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
-                    <FontIcon FontSize="24" Glyph="&#xE7E8;" />
+                    <FontIcon FontSize="28" Glyph="&#xE7E8;" />
                 </Button>
 
                 <StackPanel
@@ -283,10 +283,10 @@
                         <Ellipse
                             Width="8"
                             Height="8"
-                            Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                            Fill="{ThemeResource NetchSuccess}"
                             Visibility="{x:Bind Session.IsRunning, Mode=OneWay}" />
                         <TextBlock
-                            FontSize="15"
+                            FontSize="16"
                             Style="{StaticResource BodyStrongTextBlockStyle}"
                             Text="{x:Bind Headline(Session.State, Session.ActiveScene), Mode=OneWay}"
                             TextTrimming="CharacterEllipsis" />
@@ -335,7 +335,7 @@
                     <StackPanel Padding="6,2" Visibility="{x:Bind Session.TrafficAvailable, Mode=OneWay}">
                         <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind h:Format.Rate(Session.BytesPerSecond), Mode=OneWay}" />
                         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="4">
-                            <FontIcon FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE896;" />
+                            <FontIcon FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE896;" />
                             <TextBlock Style="{StaticResource StatLabelStyle}" Text="{x:Bind TotalText(Session.TotalBytes), Mode=OneWay}" />
                         </StackPanel>
                     </StackPanel>
@@ -345,21 +345,21 @@
             <Grid Grid.Row="2" Margin="0,16,0,0">
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="15"
+                    FontSize="16"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     Text="{h:Tr Text=Scenes}" />
                 <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
                     <ToggleButton x:Name="SortByRecent" Click="SortByRecent_Click"
                                   AutomationProperties.Name="{h:Tr Text='Sort by recent use'}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon FontSize="12" Glyph="&#xE8CB;" />
+                            <FontIcon FontSize="12.5" Glyph="&#xE8CB;" />
                             <TextBlock Text="{h:Tr Text='Recently used'}" />
                         </StackPanel>
                     </ToggleButton>
                     <Button Click="NewScene_Click" Style="{StaticResource AccentButtonStyle}"
                             AutomationProperties.Name="{h:Tr Text='New scene'}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon FontSize="12" Glyph="&#xE710;" />
+                            <FontIcon FontSize="12.5" Glyph="&#xE710;" />
                             <TextBlock Text="{h:Tr Text='New scene'}" />
                         </StackPanel>
                     </Button>
@@ -412,8 +412,8 @@
                                 CornerRadius="4"
                                 Visibility="{x:Bind SoleCard.IsActive, Mode=OneWay}">
                                 <TextBlock
-                                    FontSize="11"
-                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                    FontSize="11.5"
+                                    Foreground="{ThemeResource NetchSuccess}"
                                     Text="{x:Bind SoleCard.Status, Mode=OneWay}" />
                             </Border>
                         </StackPanel>
@@ -446,7 +446,7 @@
                             Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
                             ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon FontSize="12" Glyph="&#xE768;" />
+                                <FontIcon FontSize="12.5" Glyph="&#xE768;" />
                                 <TextBlock Text="{x:Bind PowerLabel(Session.State), Mode=OneWay}" />
                             </StackPanel>
                         </Button>
@@ -505,14 +505,14 @@
                     x:Name="EmptyTitle"
                     Height="24"
                     HorizontalAlignment="Center"
-                    FontSize="17.7"
+                    FontSize="20"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     Text="{h:Tr Text='No scenes yet'}" />
                 <TextBlock
                     x:Name="EmptyDescription"
                     MaxWidth="320"
                     HorizontalAlignment="Center"
-                    FontSize="13"
+                    FontSize="14"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     LineHeight="21"
                     LineStackingStrategy="BlockLineHeight"
@@ -525,20 +525,20 @@
                     HorizontalAlignment="Center"
                     Orientation="Horizontal"
                     Spacing="9.5">
-                    <Button Height="29" MinHeight="0" Padding="13,0" FontSize="13.5"
+                    <Button Height="29" MinHeight="0" Padding="13,0" FontSize="14"
                             AutomationProperties.Name="{h:Tr Text='New scene'}"
                             Visibility="{x:Bind HasNodes, Mode=OneWay}"
                             Click="NewScene_Click" Style="{StaticResource AccentButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon FontSize="12" Glyph="&#xE710;" />
+                            <FontIcon FontSize="12.5" Glyph="&#xE710;" />
                             <TextBlock Text="{h:Tr Text='New scene'}" />
                         </StackPanel>
                     </Button>
-                    <Button Height="29" MinHeight="0" Padding="13,0" FontSize="13.5"
+                    <Button Height="29" MinHeight="0" Padding="13,0" FontSize="14"
                             Click="ImportSubscription_Click" Content="{h:Tr Text='Import subscription'}"
                             Style="{StaticResource AccentButtonStyle}"
                             Visibility="{x:Bind NeedsNodes, Mode=OneWay}" />
-                    <HyperlinkButton Height="29" MinHeight="0" Padding="0" FontSize="13.5"
+                    <HyperlinkButton Height="29" MinHeight="0" Padding="0" FontSize="14"
                                      Click="OpenWizard_Click" Content="{h:Tr Text='Open wizard'}" />
                 </StackPanel>
             </StackPanel>
@@ -552,13 +552,13 @@
                     </Grid.ColumnDefinitions>
                     <Border Width="21" Height="21" CornerRadius="11" VerticalAlignment="Center"
                             Background="{ThemeResource AccentFillColorDefaultBrush}">
-                        <FontIcon FontSize="12"
+                        <FontIcon FontSize="12.5"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
                                   Glyph="&#xE946;" />
                     </Border>
                     <TextBlock x:Name="RulesNoticeText" Grid.Column="1" VerticalAlignment="Center"
-                               FontSize="13.5" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                               FontSize="14" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
                     <Button Grid.Column="2" Width="68" Height="29" MinHeight="0" Padding="0"
                             VerticalAlignment="Center" Click="DownloadRules_Click"
                             Content="{h:Tr Text='Go to Downloads'}" />

@@ -396,7 +396,7 @@ internal sealed class WelcomeWindow : Window
         _statusIcon.VerticalAlignment = VerticalAlignment.Center;
         _statusText = new TextBlock
         {
-            FontSize = 13,
+            FontSize = 14,
             TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         };

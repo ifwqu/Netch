@@ -1487,7 +1487,7 @@ public sealed partial class SettingsPage : Page
 
         var inlineError = new TextBlock
         {
-            FontSize = 12,
+            FontSize = 12.5,
             Style = Resource<Style>("NetchErrorText"),
             TextWrapping = TextWrapping.Wrap,
             Visibility = Visibility.Collapsed

@@ -413,7 +413,7 @@ public sealed partial class NodesPage : Page
     private Button SortableHeaderCol(string label, int col, NodeSortField sortField, HorizontalAlignment align = HorizontalAlignment.Left)
     {
         var tb = Caption(label);
-        tb.FontSize = 12;
+        tb.FontSize = 12.5;
         tb.TextTrimming = TextTrimming.CharacterEllipsis;
         tb.HorizontalAlignment = align;
         tb.VerticalAlignment = VerticalAlignment.Center;
@@ -490,7 +490,16 @@ public sealed partial class NodesPage : Page
 
     private static void UpdateDelayLabel(Server server, TextBlock label)
     {
-        var text = server.Delay == DelayStatus.Untested ? "—" : Format.Delay(server.Delay);
+        var value = server.Delay == DelayStatus.Untested ? "—" : Format.Delay(server.Delay);
+        // 第二通道：颜色之外再用 ·/✓/! 区分未测、正常与异常。
+        var glyph = server.Delay switch
+        {
+            DelayStatus.Untested or DelayStatus.Testing => "· ",
+            < 0 => "! ",
+            < 200 => "✓ ",
+            _ => "! "
+        };
+        var text = glyph + value;
         if (label.Text != text)
             label.Text = text;
 

@@ -181,17 +181,18 @@ public sealed partial class OverviewPage : Page
         var latency = session.LatencyTesting
             ? "…"
             : session.Latency is { } ms ? $"{ms} ms" : running ? "超时" : "—";
-        DiagLatency.Text = latency;
         var latencyOk = session.Latency is { } latencyMs && latencyMs < 300;
+        // 第二通道：✓ / · / ! 让状态在色弱与灰度下也能区分，颜色只是辅助。
+        DiagLatency.Text = (latencyOk ? "✓ " : session.Latency.HasValue && !session.LatencyTesting ? "! " : "· ") + latency;
         DiagLatencyBadge.Background = Resource<Brush>(latencyOk ? "NetchSuccessFill" : "NetchInnerFill");
-        DiagLatency.Foreground = Resource<Brush>(latencyOk ? "SystemFillColorSuccessBrush" : "TextFillColorSecondaryBrush");
+        DiagLatency.Foreground = Resource<Brush>(latencyOk ? "NetchSuccess" : "NetchText2");
 
         var nat = session.NatTesting ? "…" : running ? Format.Nat(session.NatResult) : "—";
-        NatValue.Text = nat;
         var natOk = running && session.NatResult is { Length: > 0 } natResult &&
                     !natResult.Contains("Fail", StringComparison.OrdinalIgnoreCase);
+        NatValue.Text = (natOk ? "✓ " : running && !session.NatTesting ? "! " : "· ") + nat;
         NatBadge.Background = Resource<Brush>(natOk ? "NetchSuccessFill" : "NetchInnerFill");
-        NatValue.Foreground = Resource<Brush>(natOk ? "SystemFillColorSuccessBrush" : "TextFillColorSecondaryBrush");
+        NatValue.Foreground = Resource<Brush>(natOk ? "NetchSuccess" : "NetchText2");
 
         ExitText.Text = running && scene != null && SceneService.FindServer(scene) is { } server
             ? Format.NodeName(server)
@@ -489,7 +490,7 @@ public sealed partial class OverviewPage : Page
                 Child = new TextBlock
                 {
                     Text = name[..1].ToUpperInvariant(),
-                    FontSize = 10,
+                    FontSize = 11.5,
                     FontWeight = Microsoft.UI.Text.FontWeights.Bold,
                     Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -509,7 +510,7 @@ public sealed partial class OverviewPage : Page
             nameStack.Children.Add(new TextBlock
             {
                 Text = $"PID {row.Pid}",
-                FontSize = 10.5,
+                FontSize = 11.5,
                 Foreground = MutedProbe.Background
             });
 
@@ -543,7 +544,7 @@ public sealed partial class OverviewPage : Page
                 Child = new TextBlock
                 {
                     Text = row.Protocol,
-                    FontSize = 10,
+                    FontSize = 11.5,
                     FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Foreground = SecondaryProbe.Background
@@ -638,7 +639,7 @@ public sealed partial class OverviewPage : Page
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(52) });
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(64) });
 
             var dot = new Ellipse
             {
@@ -660,18 +661,19 @@ public sealed partial class OverviewPage : Page
             var count = new TextBlock
             {
                 Text = group.Count().ToString(),
-                FontSize = 10,
+                FontSize = 11.5,
                 VerticalAlignment = VerticalAlignment.Center,
                 Foreground = MutedProbe.Background
             };
 
+            var latencyGlyph = tested.Length == 0 ? "· " : ok ? "✓ " : "! ";
             var latency = new TextBlock
             {
-                Text = tested.Length == 0 ? "未测速" : $"{best} ms",
-                FontSize = 10.5,
+                Text = latencyGlyph + (tested.Length == 0 ? "未测速" : $"{best} ms"),
+                FontSize = 11.5,
                 TextAlignment = TextAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
-                Foreground = Resource<Brush>(tested.Length == 0 ? "TextFillColorTertiaryBrush" : ok ? "SystemFillColorSuccessBrush" : "SystemFillColorCautionBrush")
+                Foreground = Resource<Brush>(tested.Length == 0 ? "NetchText3" : ok ? "NetchSuccess" : "NetchWarning")
             };
 
             Grid.SetColumn(label, 1);

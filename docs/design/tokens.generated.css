@@ -1,0 +1,77 @@
+/* GENERATED FILE - do not edit by hand.
+   Source: Netch.App/App.xaml
+   Regenerate: python docs/design/generate_tokens.py
+   Loaded after the inline <style> in preview/ui-2.7*.html. */
+
+:root[data-theme="dark"]{
+  --bg:#080910;
+  --sidebar:#0E1018;
+  --surface:#161A26;
+  --surface2:#1C2130;
+  --surface3:#10141E;
+  --border:rgba(255,255,255,0.169);
+  --border2:rgba(255,255,255,0.251);
+  --t1:#EAEEF7;
+  --t2:#9AA4B8;
+  --t3:#69748B;
+  --accent:#6C63FF;
+  --accent-h:#8B83FF;
+  --accent-t:#B9B2FF;
+  --ok:#34D399;
+  --warn:#F5B942;
+  --danger:#FB7185;
+  --nav-active:#211E3D;
+  --accent-soft:rgba(108,99,255,0.18);
+  --accent-line:rgba(108,99,255,0.46);
+  --ok-soft:rgba(52,211,153,0.13);
+  --warn-soft:rgba(245,185,66,0.13);
+  --danger-soft:rgba(251,113,133,0.13);
+  --track:#10141E;
+  --grid:rgba(255,255,255,0.059);
+  --shadow:0 8px 28px rgba(0,0,0,.28);
+}
+
+:root[data-theme="light"]{
+  --bg:#F4F5FA;
+  --sidebar:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface2:#F5F5FD;
+  --surface3:#F2F3FA;
+  --border:rgba(62,58,99,0.169);
+  --border2:rgba(62,58,99,0.239);
+  --t1:#151A25;
+  --t2:#5C6679;
+  --t3:rgba(0,0,0,0.561);
+  --accent:#4F46E5;
+  --accent-h:#4338CA;
+  --accent-t:#4338CA;
+  --ok:#059669;
+  --warn:#C77700;
+  --danger:#DC2626;
+  --nav-active:#EEEFFD;
+  --accent-soft:rgba(79,70,229,0.11);
+  --accent-line:rgba(79,70,229,0.4);
+  --ok-soft:rgba(5,150,105,0.1);
+  --warn-soft:rgba(199,119,0,0.1);
+  --danger-soft:rgba(220,38,38,0.1);
+  --track:#F2F3FA;
+  --grid:rgba(62,58,99,0.059);
+  --shadow:0 10px 30px rgba(16,24,40,.10);
+}
+
+:root{
+  --fs-display:28px;
+  --fs-title:20px;
+  --fs-heading:16px;
+  --fs-body:14px;
+  --fs-caption:12.5px;
+  --fs-micro:11.5px;
+}
+
+/* Runtime typography drives the mockup fonts too. */
+body{font-size:var(--fs-body)}
+.hero h2{font-size:var(--fs-display)}
+.tools h1,.topbar .ttl,.page-title{font-size:var(--fs-title)}
+.card-h h3,.kpi .lab,.navitem,.status .st{font-size:var(--fs-heading)}
+.tools .sub,.topbar .crumb,.hero .desc,.tag,.pill,.cap{font-size:var(--fs-caption)}
+.navgroup .gl,.kpi .sub,.status .sd,.legend,.card-h .hint{font-size:var(--fs-micro)}

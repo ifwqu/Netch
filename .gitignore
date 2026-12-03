@@ -19,6 +19,8 @@ obj/
 /.dotnet6
 /.nuget-http
 /.tools
+__pycache__/
+*.pyc
 
 # Logs
 *.log

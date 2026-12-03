@@ -54,7 +54,7 @@
                 Style="{StaticResource AccentButtonStyle}"
                 Visibility="{x:Bind Session.IsRunning, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon FontSize="12" Glyph="&#xE7E8;" />
+                    <FontIcon FontSize="12.5" Glyph="&#xE7E8;" />
                     <TextBlock Text="{x:Bind DisconnectLabel()}" />
                 </StackPanel>
             </Button>
@@ -116,14 +116,14 @@
                 Spacing="4"
                 Visibility="{x:Bind Session.TrafficAvailable, Mode=OneWay}">
                 <FontIcon
-                    FontSize="10"
+                    FontSize="11.5"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Glyph="&#xE74B;" />
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     FontFamily="Consolas"
-                    FontSize="11"
+                    FontSize="11.5"
                     TextTrimming="CharacterEllipsis"
                     Text="{x:Bind DownloadRate(Session.BytesPerSecond), Mode=OneWay}" />
             </StackPanel>
@@ -134,14 +134,14 @@
                 Spacing="4"
                 Visibility="{x:Bind Session.TrafficAvailable, Mode=OneWay}">
                 <FontIcon
-                    FontSize="10"
+                    FontSize="11.5"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Glyph="&#xE74A;" />
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     FontFamily="Consolas"
-                    FontSize="11"
+                    FontSize="11.5"
                     TextTrimming="CharacterEllipsis"
                     Text="{x:Bind UploadRate(Session.UploadBytesPerSecond), Mode=OneWay}" />
             </StackPanel>
@@ -151,7 +151,7 @@
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 FontFamily="Consolas"
-                FontSize="11"
+                FontSize="11.5"
                 Text="{x:Bind NatText(Session.NatResult), Mode=OneWay}" />
         </Grid>
 
@@ -163,8 +163,8 @@
             <HyperlinkButton AutomationProperties.Name="{h:Tr Text='Open Netch'}"
                              MinHeight="28" Padding="4,4" VerticalAlignment="Center" Click="Open_Click">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon FontSize="12" Glyph="&#xE713;" />
-                    <TextBlock FontSize="12" Text="{h:Tr Text='Open Netch'}" />
+                    <FontIcon FontSize="12.5" Glyph="&#xE713;" />
+                    <TextBlock FontSize="12.5" Text="{h:Tr Text='Open Netch'}" />
                 </StackPanel>
             </HyperlinkButton>
             <HyperlinkButton
@@ -173,8 +173,8 @@
                 AutomationProperties.Name="{h:Tr Text=Exit}"
                 Click="Exit_Click">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon FontSize="12" Glyph="&#xE7E8;" />
-                    <TextBlock FontSize="12" Text="{h:Tr Text=Exit}" />
+                    <FontIcon FontSize="12.5" Glyph="&#xE7E8;" />
+                    <TextBlock FontSize="12.5" Text="{h:Tr Text=Exit}" />
                 </StackPanel>
             </HyperlinkButton>
         </Grid>

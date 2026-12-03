@@ -59,6 +59,12 @@ jobs:
           files: Other/release/pcap2socks.exe, Other/release/tun2socks-windows-amd64-v3.exe, Other/release/wintun.dll, Other/release/xray.exe, Other/release/mihomo.exe
           ignore_case: true
 
+      - name: Verify design tokens
+        shell: pwsh
+        run: |
+          python docs/design/generate_tokens.py
+          git diff --exit-code -- docs/design/tokens.generated.css
+
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v3
 

@@ -21,6 +21,15 @@
                     <!--  三级文字：系统默认 3.3:1 达不到 AA，这里提到 4.8:1  -->
                     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#8F000000" />
 
+                    <!--  预览稿与运行时共用的语义色令牌：改这里，CSS 生成器同步产出  -->
+                    <SolidColorBrush x:Key="NetchText1" Color="#FF151A25" />
+                    <SolidColorBrush x:Key="NetchText2" Color="#FF5C6679" />
+                    <SolidColorBrush x:Key="NetchText3" Color="#8F000000" />
+                    <SolidColorBrush x:Key="NetchAccentHover" Color="#FF4338CA" />
+                    <SolidColorBrush x:Key="NetchSuccess" Color="#FF059669" />
+                    <SolidColorBrush x:Key="NetchWarning" Color="#FFC77700" />
+                    <SolidColorBrush x:Key="NetchDanger" Color="#FFDC2626" />
+
                     <SolidColorBrush x:Key="NetchUpdateFill" Color="#E6E7FC" />
                     <SolidColorBrush x:Key="NetchSuccessFill" Color="#DDF4E6" />
                     <SolidColorBrush x:Key="NetchModifiedFill" Color="#FCE6E7" />
@@ -32,12 +41,12 @@
                     <SolidColorBrush x:Key="TrayMenuSecondary" Color="#5B6472" />
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#EEF1F6" />
                     <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF4F46E5" />
-                    <!--  主卡纯白浮起，次卡/内嵌区轻微灰蓝，靠明度分层  -->
+                    <!--  主卡纯白浮起，次卡/内嵌区轻微灰蓝；描边从 10% 提到 17%，卡片边界在浅色下立得住  -->
                     <SolidColorBrush x:Key="NetchSurface" Color="#FFFFFFFF" />
                     <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FFF5F5FD" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#1A3E3A63" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#2B3E3A63" />
                     <SolidColorBrush x:Key="NetchInnerFill" Color="#FFF2F3FA" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#2A3E3A63" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#3D3E3A63" />
 
                     <!--  外壳：画布偏冷灰，侧栏纯白，选中态用主色淡底，让主色渗透侧栏  -->
                     <SolidColorBrush x:Key="NetchAppBackground" Color="#FFF4F5FA" />
@@ -61,6 +70,16 @@
                     <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF1D1938" />
                     <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFB9B2FF" />
                     <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFB9B2FF" />
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF69748B" />
+
+                    <!--  预览稿与运行时共用的语义色令牌  -->
+                    <SolidColorBrush x:Key="NetchText1" Color="#FFEAEEF7" />
+                    <SolidColorBrush x:Key="NetchText2" Color="#FF9AA4B8" />
+                    <SolidColorBrush x:Key="NetchText3" Color="#FF69748B" />
+                    <SolidColorBrush x:Key="NetchAccentHover" Color="#FF8B83FF" />
+                    <SolidColorBrush x:Key="NetchSuccess" Color="#FF34D399" />
+                    <SolidColorBrush x:Key="NetchWarning" Color="#FFF5B942" />
+                    <SolidColorBrush x:Key="NetchDanger" Color="#FFFB7185" />
 
                     <SolidColorBrush x:Key="NetchUpdateFill" Color="#1D1B3A" />
                     <SolidColorBrush x:Key="NetchSuccessFill" Color="#14301F" />
@@ -73,12 +92,12 @@
                     <SolidColorBrush x:Key="TrayMenuSecondary" Color="#A7B0BE" />
                     <SolidColorBrush x:Key="TrayMenuSelection" Color="#242A34" />
                     <SolidColorBrush x:Key="TrayMenuAccent" Color="#FF6C63FF" />
-                    <!--  主卡略亮浮起，内嵌区更暗，靠明度分层  -->
+                    <!--  主卡略亮浮起，内嵌区更暗；描边从 9% 提到 17%  -->
                     <SolidColorBrush x:Key="NetchSurface" Color="#FF161A26" />
                     <SolidColorBrush x:Key="NetchSurfaceHover" Color="#FF1C2130" />
-                    <SolidColorBrush x:Key="NetchStroke" Color="#18FFFFFF" />
+                    <SolidColorBrush x:Key="NetchStroke" Color="#2BFFFFFF" />
                     <SolidColorBrush x:Key="NetchInnerFill" Color="#FF10141E" />
-                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#2AFFFFFF" />
+                    <SolidColorBrush x:Key="NetchStrokeStrong" Color="#40FFFFFF" />
 
                     <!--  外壳：画布最暗 / 侧栏居中 / 卡片最亮，选中态用主色淡底  -->
                     <SolidColorBrush x:Key="NetchAppBackground" Color="#FF080910" />
@@ -113,6 +132,13 @@
                     <SolidColorBrush x:Key="NetchStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="NetchInnerFill" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="NetchStrokeStrong" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchText1" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchText2" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchText3" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchAccentHover" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NetchSuccess" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchWarning" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="NetchDanger" Color="{ThemeResource SystemColorWindowTextColor}" />
 
                     <SolidColorBrush x:Key="NetchAppBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="NetchSidebarFill" Color="{ThemeResource SystemColorWindowColor}" />
@@ -134,6 +160,15 @@
             </Style>
 
             <Thickness x:Key="PageMargin">24,16,24,16</Thickness>
+
+            <!--  正文可读档上调后的 6 级字号；预览稿从这些数字生成 CSS  -->
+            <x:Double x:Key="NetchFontSizeDisplay">28</x:Double>
+            <x:Double x:Key="NetchFontSizeTitle">20</x:Double>
+            <x:Double x:Key="NetchFontSizeHeading">16</x:Double>
+            <x:Double x:Key="NetchFontSizeBody">14</x:Double>
+            <x:Double x:Key="NetchFontSizeCaption">12.5</x:Double>
+            <x:Double x:Key="NetchFontSizeMicro">11.5</x:Double>
+            <Thickness x:Key="NetchCardStrokeThickness">1.5</Thickness>
 
             <Style x:Key="NetchStep" TargetType="Border">
                 <Setter Property="CornerRadius" Value="12" />
@@ -161,7 +196,7 @@
                     </Grid.ColumnDefinitions>
                     <Border Padding="6,1" CornerRadius="4" VerticalAlignment="Center"
                             Background="{ThemeResource SubtleFillColorSecondaryBrush}">
-                        <TextBlock Text="{Binding GroupName}" FontSize="11.5" MaxWidth="116"
+                        <TextBlock Text="{Binding GroupName}" FontSize="{StaticResource NetchFontSizeCaption}" MaxWidth="116"
                                    TextTrimming="CharacterEllipsis"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </Border>
@@ -215,45 +250,45 @@
             <Style x:Key="NetchCard" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
-                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderThickness" Value="{StaticResource NetchCardStrokeThickness}" />
                 <Setter Property="CornerRadius" Value="10" />
             </Style>
 
             <!--  字号阶梯：全站只用这 6 级  -->
             <Style x:Key="NetchDisplay" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeDisplay}" />
                 <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="CharacterSpacing" Value="-28" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
             </Style>
 
             <Style x:Key="NetchHeading" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeHeading}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
             </Style>
 
             <Style x:Key="NetchBody" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="13" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeBody}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
             </Style>
 
             <Style x:Key="NetchCaption" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeCaption}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="CharacterSpacing" Value="55" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText3}" />
             </Style>
 
             <Style x:Key="NetchMicro" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="10.5" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeMicro}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText2}" />
             </Style>
 
             <Style x:Key="NetchPageTitle" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeTitle}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
 
@@ -262,7 +297,7 @@
                 <Setter Property="CornerRadius" Value="16" />
                 <Setter Property="Padding" Value="13,5" />
                 <Setter Property="MinHeight" Value="32" />
-                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeCaption}" />
                 <Setter Property="Background" Value="{ThemeResource NetchInnerFill}" />
                 <Setter Property="BorderBrush" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
@@ -394,31 +429,31 @@
                 <Setter Property="Background" Value="{ThemeResource SystemFillColorCautionBrush}" />
             </Style>
             <Style x:Key="NetchPrimaryText" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
             </Style>
             <Style x:Key="NetchSecondaryText" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText2}" />
             </Style>
             <Style x:Key="NetchWarningText" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchWarning}" />
             </Style>
             <Style x:Key="NetchErrorText" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchDanger}" />
             </Style>
             <Style x:Key="NetchSuccessText" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchSuccess}" />
             </Style>
             <Style x:Key="NetchStepDoneIcon" TargetType="FontIcon">
                 <Setter Property="Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
             </Style>
             <Style x:Key="NetchSuccessIcon" TargetType="FontIcon">
-                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchSuccess}" />
             </Style>
             <Style x:Key="NetchErrorIcon" TargetType="FontIcon">
-                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchDanger}" />
             </Style>
             <Style x:Key="NetchSecondaryIcon" TargetType="FontIcon">
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText2}" />
             </Style>
             <Style x:Key="NetchCompactRow" TargetType="ListViewItem">
                 <Setter Property="MinHeight" Value="33" />
@@ -442,9 +477,9 @@
                 <Setter Property="MinHeight" Value="0" />
                 <Setter Property="Width" Value="29" />
                 <Setter Property="Height" Value="25" />
-                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeBody}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText2}" />
             </Style>
             <Style x:Key="NetchActiveRow" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
@@ -466,6 +501,11 @@
             </Style>
             <Style x:Key="NetchAccentText" TargetType="TextBlock">
                 <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="NetchStatusGlyph" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeMicro}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
             <Style x:Key="NetchLogItem" TargetType="ListViewItem">
                 <Setter Property="MinHeight" Value="22" />
@@ -508,13 +548,13 @@
                 <Setter Property="Padding" Value="10,3" />
                 <Setter Property="MinWidth" Value="0" />
                 <Setter Property="MinHeight" Value="0" />
-                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeCaption}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText2}" />
             </Style>
             <Style x:Key="NetchSegmentActive" TargetType="Button" BasedOn="{StaticResource NetchSegment}">
                 <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
             </Style>
 
@@ -522,40 +562,40 @@
             <Style x:Key="NetchStatCard" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
-                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderThickness" Value="{StaticResource NetchCardStrokeThickness}" />
                 <Setter Property="CornerRadius" Value="8" />
                 <Setter Property="Padding" Value="12,7" />
                 <Setter Property="MinWidth" Value="96" />
             </Style>
             <Style x:Key="NetchStatLabel" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="11.5" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeCaption}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText3}" />
                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             </Style>
             <Style x:Key="NetchStatValue" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="19" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeDisplay}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText1}" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
             </Style>
             <Style x:Key="NetchStatValueAccent" TargetType="TextBlock" BasedOn="{StaticResource NetchStatValue}">
                 <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
             </Style>
             <Style x:Key="NetchStatUnit" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="11" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeMicro}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText3}" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
                 <Setter Property="Margin" Value="0,0,0,2" />
             </Style>
             <Style x:Key="NetchStatIcon" TargetType="FontIcon">
-                <Setter Property="FontSize" Value="11" />
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="FontSize" Value="{StaticResource NetchFontSizeMicro}" />
+                <Setter Property="Foreground" Value="{ThemeResource NetchText3}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
 
             <!-- Empty-state placeholder stack. -->
             <Style x:Key="NetchEmptyIcon" TargetType="FontIcon">
-                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontSize" Value="20" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
             </Style>

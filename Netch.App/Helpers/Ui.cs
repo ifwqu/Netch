@@ -17,7 +17,7 @@ internal static class Ui
 
     public static T Resource<T>(string key) => (T)Application.Current.Resources[key];
 
-    public static TextBlock Text(string value, double size = 13, bool strong = false, bool secondary = false) => new()
+    public static TextBlock Text(string value, double size = 14, bool strong = false, bool secondary = false) => new()
     {
         Text = value, FontSize = size,
         FontWeight = strong ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
@@ -26,7 +26,7 @@ internal static class Ui
         TextTrimming = TextTrimming.CharacterEllipsis
     };
 
-    public static TextBlock Caption(string value) => Text(value, 11.5, secondary: true);
+    public static TextBlock Caption(string value) => Text(value, 12.5, secondary: true);
 
     public static StackPanel Stack(params UIElement[] children) => Panel(Orientation.Vertical, 8, children);
 

@@ -1449,7 +1449,7 @@ public sealed partial class ConnectionsPage : Page
         {
             Text = value ?? string.Empty,
             FontFamily = new FontFamily("Consolas"),
-            FontSize = 12,
+            FontSize = 12.5,
             TextWrapping = TextWrapping.Wrap,
             IsTextSelectionEnabled = true
         };
@@ -1815,7 +1815,7 @@ public sealed partial class ConnectionsPage : Page
     private Button SortableHeaderCol(string label, int col, ConnectionSortColumn sortColumn, HorizontalAlignment align = HorizontalAlignment.Left)
     {
         var tb = Caption(label);
-        tb.FontSize = 12;
+        tb.FontSize = 12.5;
         tb.TextTrimming = TextTrimming.CharacterEllipsis;
         tb.HorizontalAlignment = align;
         tb.VerticalAlignment = VerticalAlignment.Center;
@@ -1998,7 +1998,7 @@ public sealed partial class ConnectionsPage : Page
     private static TextBlock HeaderCol(string label, int col, HorizontalAlignment align = HorizontalAlignment.Left)
     {
         var tb = Caption(label);
-        tb.FontSize = 12;
+        tb.FontSize = 12.5;
         tb.HorizontalAlignment = align;
         Grid.SetColumn(tb, col);
         return tb;
@@ -2036,13 +2036,13 @@ public sealed partial class ConnectionsPage : Page
                     </Grid.ColumnDefinitions>
                     <TextBlock FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
                                Text="{Binding ProcessTitle}" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="10.5" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="11.5" VerticalAlignment="Center"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="{Binding PidSubtitle}" />
                 </Grid>
 
                 <Border Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center"
                         Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="4" Padding="5,1">
-                    <TextBlock FontFamily="Consolas" FontSize="10.5"
+                    <TextBlock FontFamily="Consolas" FontSize="11.5"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding Protocol}" />
                 </Border>
 
@@ -2080,8 +2080,8 @@ public sealed partial class ConnectionsPage : Page
                 <TextBlock Grid.Column="1" FontFamily="Consolas" FontSize="11.5" Foreground="{ThemeResource TextFillColorTertiaryBrush}" Text="{Binding TimeText}" />
                 <TextBlock x:Name="ActionText" Grid.Column="2" FontFamily="Consolas" FontSize="11.5" FontWeight="SemiBold" Text="{Binding ActionText}" TextTrimming="CharacterEllipsis" />
                 <TextBlock Grid.Column="3" FontFamily="Consolas" FontSize="11.5" Text="{Binding Protocol}" />
-                <TextBlock Grid.Column="4" FontFamily="Consolas" FontSize="12" Text="{Binding ProcessDisplay}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="5" FontFamily="Consolas" FontSize="12" Text="{Binding Endpoint}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="4" FontFamily="Consolas" FontSize="12.5" Text="{Binding ProcessDisplay}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="5" FontFamily="Consolas" FontSize="12.5" Text="{Binding Endpoint}" TextTrimming="CharacterEllipsis" />
                 <Grid Grid.Column="6" ColumnSpacing="6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -2089,7 +2089,7 @@ public sealed partial class ConnectionsPage : Page
                     </Grid.ColumnDefinitions>
                     <TextBlock FontFamily="Consolas" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding RuleDisplay}" TextTrimming="CharacterEllipsis" />
                     <Border Grid.Column="1" Visibility="{Binding RepeatVisibility}" Background="{ThemeResource SubtleFillColorSecondaryBrush}" Padding="5,0" CornerRadius="4" VerticalAlignment="Center">
-                        <TextBlock FontFamily="Consolas" FontSize="11" Text="{Binding RepeatText}" />
+                        <TextBlock FontFamily="Consolas" FontSize="11.5" Text="{Binding RepeatText}" />
                     </Border>
                 </Grid>
             </Grid>

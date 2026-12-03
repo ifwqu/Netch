@@ -57,15 +57,15 @@ public sealed partial class LogsPage : Page
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock FontFamily="Consolas" FontSize="13" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    <TextBlock FontFamily="Consolas" FontSize="14" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                Text="{Binding DisplayTime}" />
-                    <TextBlock x:Name="Level" Grid.Column="1" FontFamily="Consolas" FontSize="13" FontWeight="SemiBold"
+                    <TextBlock x:Name="Level" Grid.Column="1" FontFamily="Consolas" FontSize="14" FontWeight="SemiBold"
                                Text="{Binding LevelLabel}" />
                     <Border Grid.Column="2" Background="{ThemeResource SubtleFillColorSecondaryBrush}" Padding="6,0"
                             CornerRadius="4" VerticalAlignment="Top">
-                        <TextBlock FontFamily="Consolas" FontSize="12" Text="{Binding Source}" />
+                        <TextBlock FontFamily="Consolas" FontSize="12.5" Text="{Binding Source}" />
                     </Border>
-                    <TextBlock Grid.Column="3" FontFamily="Consolas" FontSize="13" Text="{Binding Message}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Column="3" FontFamily="Consolas" FontSize="14" Text="{Binding Message}" TextWrapping="Wrap" />
                 </Grid>
             </DataTemplate>
             """);
