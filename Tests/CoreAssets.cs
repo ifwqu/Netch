@@ -395,7 +395,13 @@ public class CoreAssets
     [DoNotParallelize]
     public void PrereleaseVersionOrderingAndBilingualReleaseNotesParseCorrectly()
     {
-        Assert.AreEqual("2.1.4", UpdateChecker.Version);
+        // 版本随发版递增，断言直接与运行时同源，避免每次升版都要改测试
+        Assert.AreEqual(
+            UpdateChecker.ResolveVersion(
+                typeof(UpdateChecker).Assembly
+                    .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>()
+                    ?.InformationalVersion),
+            UpdateChecker.Version);
         Assert.AreEqual("2.0.0", UpdateChecker.ResolveVersion("2.0.0"));
         Assert.AreEqual("2.0.0-beta4", UpdateChecker.ResolveVersion("2.0.0-beta4"));
         Assert.AreEqual("2.0.0-beta4", UpdateChecker.ResolveVersion("2.0.0-beta4+19c547e"));
