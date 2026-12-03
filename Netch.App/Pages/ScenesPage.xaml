@@ -366,6 +366,95 @@
                 </StackPanel>
             </Grid>
 
+            <!--  单场景：横向铺排卡，内容沿整行展开，不再挤在左侧留大片空白  -->
+            <Border
+                Grid.Row="3"
+                Margin="0,13,0,16"
+                Padding="18,16"
+                Background="{ThemeResource NetchSurface}"
+                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Visibility="{x:Bind IsSingleScene, Mode=OneWay}">
+                <Grid ColumnSpacing="18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="44"
+                        Height="44"
+                        VerticalAlignment="Center"
+                        Background="{ThemeResource NetchInnerFill}"
+                        CornerRadius="12">
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="20"
+                            Glyph="{x:Bind SoleCard.IconGlyph, Mode=OneWay}" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="5">
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{x:Bind SoleCard.Name, Mode=OneWay}"
+                                TextTrimming="CharacterEllipsis" />
+                            <Border
+                                Padding="6,2"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource NetchSuccessFill}"
+                                CornerRadius="4"
+                                Visibility="{x:Bind SoleCard.IsActive, Mode=OneWay}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                    Text="{x:Bind SoleCard.Status, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind SoleCard.Summary, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind SoleCard.Hotkey, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Button
+                            Click="Edit_Click"
+                            AutomationProperties.Name="{h:Tr Text=Edit}"
+                            Tag="{x:Bind SoleCard, Mode=OneWay}"
+                            ToolTipService.ToolTip="{h:Tr Text=Edit}">
+                            <FontIcon FontSize="14" Glyph="&#xE70F;" />
+                        </Button>
+                        <Button
+                            Click="SoleCard_Click"
+                            MinWidth="84"
+                            AutomationProperties.Name="{x:Bind PowerLabel(Session.State), Mode=OneWay}"
+                            Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon FontSize="12" Glyph="&#xE768;" />
+                                <TextBlock Text="{x:Bind PowerLabel(Session.State), Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!--  多场景：原网格卡片墙  -->
             <ItemsView
                 x:Name="SceneWall"
                 Grid.Row="3"
@@ -376,8 +465,8 @@
                 ItemInvoked="SceneWall_ItemInvoked"
                 ItemTemplate="{StaticResource SceneTemplate}"
                 ItemsSource="{x:Bind Cards}"
-                MaxWidth="{x:Bind WallMaxWidth, Mode=OneWay}"
-                SelectionMode="None">
+                SelectionMode="None"
+                Visibility="{x:Bind IsNotSingleScene, Mode=OneWay}">
                 <ItemsView.Layout>
                     <UniformGridLayout
                         x:Name="SceneWallLayout"

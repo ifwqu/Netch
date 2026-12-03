@@ -299,8 +299,15 @@ public sealed partial class OverviewPage : Page
         if (down.Length < 2)
         {
             ClearCurves();
+            PlotArea.Visibility = Visibility.Collapsed;
+            CurveLegend.Visibility = Visibility.Collapsed;
+            CurveEmpty.Visibility = Visibility.Visible;
             return;
         }
+
+        PlotArea.Visibility = Visibility.Visible;
+        CurveLegend.Visibility = Visibility.Visible;
+        CurveEmpty.Visibility = Visibility.Collapsed;
 
         var scale = NiceScale(Math.Max(down.Max(), up.Max()));
         ScaleTop.Text = Format.Rate((ulong)scale);
@@ -449,7 +456,12 @@ public sealed partial class OverviewPage : Page
 
         ConnectionEmpty.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (rows.Length == 0)
+        {
+            ConnectionEmptyHint.Text = Session.IsRunning
+                ? "加速已开启，尚无进程流量经过；访问网页后会自动出现在这里"
+                : "启动场景后，这里会按进程显示每条流量的走向";
             return;
+        }
 
         foreach (var row in rows)
         {

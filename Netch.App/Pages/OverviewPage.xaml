@@ -412,7 +412,41 @@
                     </Canvas>
                 </Grid>
 
+                <!--  无速率数据时的空态：盖住刻度与图例，不再显示空网格 + 孤零零的 0  -->
+                <StackPanel
+                    x:Name="CurveEmpty"
+                    Grid.RowSpan="2"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="7"
+                    Visibility="Collapsed">
+                    <Border
+                        Width="34"
+                        Height="34"
+                        HorizontalAlignment="Center"
+                        Background="{ThemeResource NetchInnerFill}"
+                        CornerRadius="10">
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Glyph="&#xE9D9;" />
+                    </Border>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="12.5"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="等待流量数据" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Text="启动场景后，这里会实时绘制上下行速率" />
+                </StackPanel>
+
                 <Grid
+                    x:Name="CurveLegend"
                     Grid.Row="1"
                     Margin="0,8,0,0">
                     <TextBlock
@@ -600,6 +634,7 @@
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Text="暂无活跃连接" />
                                 <TextBlock
+                                    x:Name="ConnectionEmptyHint"
                                     HorizontalAlignment="Center"
                                     FontSize="11.5"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"

@@ -24,6 +24,9 @@ public sealed partial class NodesPage : Page
     private readonly ListView _categories = Categories();
     private readonly ListView _nodes = new() { SelectionMode = ListViewSelectionMode.Multiple, Padding = new Thickness(0, 0, Ui.ScrollBarGutter, 0) };
     private readonly ObservableCollection<ListViewItem> _nodeRows = [];
+    private readonly StackPanel _nodeEmpty;
+    private readonly TextBlock _nodeEmptyTitle;
+    private readonly TextBlock _nodeEmptyHint;
     private readonly Dictionary<Server, TextBlock> _delayLabels = [];
     private readonly TextBox _filter = Input(T("Filter nodes", "筛选节点"), search: true);
     private readonly ContentControl _subscription = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
@@ -62,6 +65,7 @@ public sealed partial class NodesPage : Page
     public NodesPage()
     {
         InitializeComponent();
+        _categories.VerticalAlignment = VerticalAlignment.Top;
         var import = new DropDownButton { Content = T("Import", "导入") };
         import.Flyout = Menu(
             (T("From clipboard", "从剪贴板"), () => ImportAsync(import, fromFile: false).Forget()),
@@ -132,6 +136,25 @@ public sealed partial class NodesPage : Page
 
         var nodeHeaderStrip = BuildNodeHeaderStrip();
         UpdateSortHeaders();
+        _nodeEmptyTitle = Text(T("No nodes here", "这里还没有节点"), 13, strong: true);
+        _nodeEmptyHint = Caption(T("Import a subscription or add a node to get started.", "导入订阅或手动添加节点后，这里会列出可用的节点。"));
+        _nodeEmptyTitle.HorizontalAlignment = HorizontalAlignment.Center;
+        _nodeEmptyHint.HorizontalAlignment = HorizontalAlignment.Center;
+        _nodeEmpty = new StackPanel
+        {
+            Spacing = 8,
+            MaxWidth = 380,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Visibility = Visibility.Collapsed,
+            Children =
+            {
+                new FontIcon { Glyph = Icons.NetworkPort, Style = Resource<Style>("NetchEmptyIcon") },
+                _nodeEmptyTitle,
+                _nodeEmptyHint
+            }
+        };
+
         var listSurface = new Grid
         {
             RowSpacing = 4,
@@ -140,9 +163,10 @@ public sealed partial class NodesPage : Page
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = new GridLength(1, GridUnitType.Star) }
             },
-            Children = { nodeHeaderStrip, _nodes }
+            Children = { nodeHeaderStrip, _nodes, _nodeEmpty }
         };
         Grid.SetRow(_nodes, 1);
+        Grid.SetRow(_nodeEmpty, 1);
         var listCard = Card(listSurface, 2);
         listCard.Padding = new Thickness(2, 6, 2, 2);
 
@@ -1045,6 +1069,38 @@ public sealed partial class NodesPage : Page
         }
         UpdateDelayTestButtons();
         UpdateBatchBar();
+        UpdateNodeEmptyState(nodes.Length);
+    }
+
+    /// <summary>
+    ///     Distinguishes an empty library, a filter with no matches and an empty category so the
+    ///     placeholder tells the user what to do next instead of showing a blank list.
+    /// </summary>
+    private void UpdateNodeEmptyState(int visibleCount)
+    {
+        if (visibleCount > 0)
+        {
+            _nodeEmpty.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        var total = Global.Settings.Server.Count;
+        if (total == 0)
+        {
+            _nodeEmptyTitle.Text = T("No nodes yet", "还没有节点");
+            _nodeEmptyHint.Text = T("Import a subscription or add a node to get started.", "导入订阅或手动添加节点后，这里会列出可用的节点。");
+        }
+        else if (_filter.Text.Length > 0)
+        {
+            _nodeEmptyTitle.Text = T("No matching nodes", "没有匹配的节点");
+            _nodeEmptyHint.Text = TF("Nothing matches \"{0}\". Try a different filter.", "没有匹配“{0}”的节点，换个关键词试试。", _filter.Text);
+        }
+        else
+        {
+            _nodeEmptyTitle.Text = T("No nodes in this group", "这个分组没有节点");
+            _nodeEmptyHint.Text = T("Pick another group on the left, or add nodes here.", "在左侧切换其他分组，或往这里添加节点。");
+        }
+        _nodeEmpty.Visibility = Visibility.Visible;
     }
 
     private async Task EditNodeAsync(Server? server, string? type = null)

@@ -44,11 +44,14 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
     };
 
     /// <summary>
-    ///     A lone scene used to be stretched to the full window width by ItemsStretch=Fill, leaving a
-    ///     giant card with all its content stuck in the top-left corner. Cap the wall so a single card
-    ///     stays a comfortable size; two or more scenes use the full width.
+    ///     A single scene gets a dedicated horizontal card that fills the row instead of a stretched
+    ///     vertical card with all its content stranded in the top-left corner.
     /// </summary>
-    public double WallMaxWidth => Cards.Count <= 1 ? 460d : 100000d;
+    public bool IsSingleScene => Cards.Count == 1;
+
+    public bool IsNotSingleScene => Cards.Count != 1;
+
+    public SceneCard? SoleCard => Cards.Count == 1 ? Cards[0] : null;
 
     public bool HasScenes => SceneService.Scenes.Count > 0;
 
@@ -119,7 +122,9 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasScenes)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEmpty)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WallColumns)));
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WallMaxWidth)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSingleScene)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsNotSingleScene)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SoleCard)));
     }
 
     private void RefreshSubscriptionCards() => DispatcherQueue.TryEnqueue(() =>
@@ -265,6 +270,12 @@ public sealed partial class ScenesPage : Page, INotifyPropertyChanged
     private async void SceneWall_ItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
     {
         if (args.InvokedItem is SceneCard card)
+            await Session.ToggleAsync(card.Scene);
+    }
+
+    private async void SoleCard_Click(object sender, RoutedEventArgs e)
+    {
+        if (SoleCard is { } card)
             await Session.ToggleAsync(card.Scene);
     }
 
